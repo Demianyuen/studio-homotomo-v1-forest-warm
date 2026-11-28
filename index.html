@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Demian Yuen</title>
+<meta name="description" content="Demian Yuen, artist based in Hong Kong. Furniture, sculpture and generative media art; founder of Studio Homotomo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap">
+<style>
+/* Layout: thin top bar, a two-column wall of large photo tiles with captions laid on the wood,
+   and work pages that read top to bottom: date, one sentence, the piece, its story, more photos, prev/next. */
+:root{
+  --paper:#e8e6e1;      /* rooftop concrete, where most pieces were photographed */
+  --surface:#f3f1ed;
+  --ink:#201d1a;
+  --muted:#6a645c;
+  --line:#cdc8bf;
+  --red:#a3342b;        /* padauk: the thin red line */
+  --shade:rgba(20,16,12,.62);
+  --font-display:"EB Garamond","Noto Serif TC",Georgia,"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --font-body:"Inter","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --font-meta:"Inter","Noto Sans TC",system-ui,sans-serif;
+  --gap:6px;
+  --col:40rem;
+  --wide:72rem;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#161412;--surface:#1f1c19;--ink:#ece6dd;--muted:#a59c90;--line:#36312b;--red:#d4604f;--shade:rgba(0,0,0,.66);color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#161412;--surface:#1f1c19;--ink:#ece6dd;--muted:#a59c90;--line:#36312b;--red:#d4604f;--shade:rgba(0,0,0,.66);color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar-in{max-width:var(--wide);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.25rem}
+.brand{display:flex;align-items:baseline;gap:.6rem;text-decoration:none}
+.brand b{font-family:var(--font-body);font-size:1.05rem;font-weight:500;letter-spacing:.01em}
+.nav{display:flex;gap:1.25rem;font-size:.92rem}
+.nav a{text-decoration:none;color:var(--muted)}
+.nav a[aria-current="page"],.nav a:hover{color:var(--ink)}
+
+main,.foot{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:var(--wide);margin:0 auto}
+
+/* home */
+.intro{padding-block:3.5rem 2rem;max-width:var(--wide);margin:0 auto}
+.intro p{font-family:var(--font-display);font-size:clamp(1.35rem,1rem + 1.6vw,2.1rem);line-height:1.55;max-width:30em;margin:0;text-wrap:balance}
+.intro p b{font-weight:700}
+.redline{display:block;width:3.5rem;height:2px;background:var(--red);margin:1.4rem 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;padding-block:1.25rem 1rem;max-width:var(--wide);margin:0 auto;font-size:.92rem}
+.filters button{appearance:none;background:none;border:0;padding:.2rem 0;font:inherit;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
+.filters button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--red)}
+.filters small{font-family:var(--font-meta);font-size:.7rem;margin-left:.25rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);max-width:var(--wide);margin:0 auto}
+.tile{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border-radius:3px;background:var(--surface);text-decoration:none;color:#f7f2ea}
+.tile img,.tile video{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tile .moving{position:absolute;top:.8rem;right:.9rem;z-index:1;font-family:var(--font-meta);font-size:.65rem;letter-spacing:.08em;background:var(--shade);padding:.1rem .45rem;border-radius:2px}
+.hero video{width:100%;max-height:82vh;display:block;background:var(--surface)}
+.tile::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(to top,var(--shade),transparent)}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:1.6rem 2rem}
+.tile h2{font-family:var(--font-display);font-weight:500;font-size:clamp(1.6rem,1.1rem + 1.9vw,2.8rem);line-height:1.15;letter-spacing:0;margin:0;text-wrap:balance}
+.tile .m{font-family:var(--font-display);font-style:italic;font-size:1.05rem;margin-top:.35rem;opacity:.92}
+.tile:hover img,.tile:hover video{transform:scale(1.035)}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.tile{aspect-ratio:5/4}}
+
+/* work page */
+.work{max-width:var(--wide);margin:0 auto;padding-block:2.5rem 1rem}
+.date{font-size:.72rem;color:var(--muted)}
+.headline{font-family:var(--font-display);font-weight:400;font-size:clamp(1.45rem,1.1rem + 1vw,2rem);line-height:1.45;margin:.4rem 0 2rem;max-width:38em;text-wrap:balance}
+.headline b{font-weight:600}
+.hero{border-radius:3px;overflow:hidden;background:var(--surface)}
+.hero img{width:100%;max-height:82vh;object-fit:contain;background:var(--surface)}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;border-block:1px solid var(--line);margin:2rem 0;padding-block:.9rem;max-width:var(--col)}
+.meta dt{font-family:var(--font-meta);font-size:.7rem;color:var(--muted);letter-spacing:.08em}
+.meta dd{margin:0;font-size:.92rem}
+.story{max-width:var(--col)}
+.story p{margin:0 0 1.2rem;font-size:.9rem;line-height:1.85}
+.story .src{font-family:var(--font-meta);font-size:.72rem;color:var(--muted)}
+.draft{border:1px dashed var(--red);color:var(--muted);font-size:.85rem;line-height:1.6;padding:.7rem .9rem;border-radius:3px;max-width:var(--col);margin:0 0 2rem}
+.draft b{color:var(--red);font-weight:500}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:2.5rem}
+.gallery figure{margin:0;background:var(--surface);border-radius:3px;overflow:hidden}
+.gallery figure.full{grid-column:1/-1}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery figure.full img{max-height:82vh;object-fit:contain}
+@media (max-width:640px){.gallery{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:1rem;border-top:1px solid var(--line);margin-top:3.5rem;padding-block:1.4rem}
+.pn a{text-decoration:none;display:flex;flex-direction:column;gap:.1rem}
+.pn a.next{text-align:right}
+.pn small{font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.pn span{font-family:var(--font-display);font-size:1.5rem;font-weight:400}
+.pn a:hover span{color:var(--red)}
+
+/* about */
+.about{max-width:var(--wide);margin:0 auto;padding-block:3.5rem 2rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:3rem;align-items:start}
+.about blockquote{margin:0;font-family:var(--font-display);font-size:clamp(1.5rem,1rem + 2vw,2.4rem);line-height:1.5;text-wrap:balance}
+.about blockquote cite{display:block;font-family:var(--font-meta);font-style:normal;font-size:.75rem;color:var(--muted);margin-top:1rem}
+.about .body p{margin:0 0 1.2rem;max-width:var(--col)}
+.about h1{font-family:var(--font-display);font-weight:500;font-size:clamp(1.8rem,1.2rem + 2.4vw,3rem);line-height:1.15;margin:0;letter-spacing:-.01em}
+.about .role{font-family:var(--font-meta);font-size:.8rem;color:var(--muted);margin:.8rem 0 0;letter-spacing:.03em}
+.about .lede{font-size:1.15rem;line-height:1.7}
+.about figure{margin:0 0 1.5rem;border-radius:3px;overflow:hidden}
+.about-hero{max-width:var(--wide);margin:2.5rem auto 0;position:relative;border-radius:3px;overflow:hidden;background:#efede8}
+.about-hero img{display:block;width:100%;height:auto;aspect-ratio:1080/608;object-fit:cover}
+.about-hero figcaption{position:absolute;left:5%;top:9%;max-width:42%;color:#2a2622}
+.about-hero blockquote{margin:0;font-family:var(--font-display);font-size:clamp(1.25rem,.6rem + 2.1vw,2.35rem);line-height:1.3;text-wrap:balance}
+.about-hero cite{display:block;font-family:var(--font-meta);font-style:normal;font-size:.75rem;letter-spacing:.06em;color:#6d6862;margin-top:1rem}
+@media (max-width:760px){.about-hero figcaption{position:static;max-width:none;padding:1.4rem 1.25rem 1.6rem;background:var(--paper)}}
+.notes{max-width:var(--wide);margin:1rem auto 0;border-top:1px solid var(--line);padding-top:2.5rem}
+.notes h2{font-family:var(--font-display);font-weight:500;font-size:clamp(1.5rem,1.1rem + 1.4vw,2.2rem);margin:0 0 .4rem}
+.notes .sub{font-family:var(--font-meta);font-size:.78rem;color:var(--muted);margin:0 0 2.2rem}
+.notes ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem 3.5rem}
+.notes li p{font-family:var(--font-display);font-size:clamp(1.1rem,1rem + .4vw,1.32rem);line-height:1.55;margin:0}
+.notes li .by{display:block;margin-top:.7rem;font-family:var(--font-meta);font-size:.75rem;color:var(--muted)}
+.notes li .by a{color:inherit}
+@media (max-width:760px){.notes ol{grid-template-columns:1fr;gap:2rem}}
+
+.contact{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1.2rem;font-size:.92rem;border-top:1px solid var(--line);padding-top:1rem;margin-top:1.5rem}
+.contact dt{font-family:var(--font-meta);font-size:.72rem;color:var(--muted);padding-top:.2rem}
+.contact dd{margin:0}
+@media (max-width:760px){.about{grid-template-columns:1fr;gap:2rem}}
+
+.foot .wrap{border-top:1px solid var(--line);padding-block:1.5rem 2.5rem;margin-top:3rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;font-family:var(--font-meta);font-size:.72rem;color:var(--muted)}
+
+/* project decks (digital works) */
+html.deck-open,html.deck-open body{overflow:hidden}
+.deck{position:fixed;inset:0;z-index:50;background:#0d0f12;color:#f4f1ec;font-family:var(--font-body);outline:none}
+.deck-gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s ease}
+.deck.live .deck-gl{opacity:1}
+.deck-boring{position:absolute;inset:0;background:#d9d9d9;display:grid;place-items:center;transition:opacity 1s ease,transform 1.1s cubic-bezier(.6,0,.3,1);z-index:2;cursor:pointer}
+.deck-boring.gone{opacity:0;transform:scale(1.08) rotate(-1.5deg);pointer-events:none}
+.deck-boring-slide{background:#fff;width:min(86vw,960px);aspect-ratio:16/9;box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.2rem;color:#222;font-family:Calibri,Carlito,Arial,sans-serif;position:relative}
+.deck-boring .bt{font-size:clamp(1.6rem,4vw,3.2rem)}
+.deck-boring .bs{font-size:clamp(.9rem,1.6vw,1.3rem);color:#888;border:1px dashed #aaa;padding:.4rem 1.6rem}
+.deck-boring .bnote{position:absolute;right:1rem;bottom:.7rem;font-size:.75rem;color:#999}
+.deck-typer{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);font-family:var(--font-body);font-size:clamp(1rem,2vw,1.4rem);color:#111;min-height:1.6em;white-space:nowrap}
+.deck-typer:not(:empty)::after{content:"";display:inline-block;width:2px;height:1.1em;background:#111;margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.deck-ui{position:absolute;inset:0;pointer-events:none;padding:max(1.2rem,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(1rem,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);grid-template-rows:1fr auto;gap:1rem 2rem;opacity:0;transition:opacity .8s .5s}
+.deck.live .deck-ui{opacity:1}
+.deck-ui::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(8,9,11,.82),rgba(8,9,11,.35) 45%,transparent 70%),linear-gradient(to right,rgba(8,9,11,.45),transparent 55%)}
+.deck-links[hidden],.deck-img[hidden]{display:none!important}
+.deck-text{align-self:end;max-width:34rem;text-shadow:0 1px 18px rgba(0,0,0,.55)}
+.deck-text .dk{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--deck-accent)}
+.deck-text h2{font-weight:400;font-size:clamp(1.7rem,1rem + 2.8vw,3.4rem);line-height:1.1;letter-spacing:-.015em;margin:.5rem 0 .9rem;text-wrap:balance}
+.deck-text p{font-size:clamp(.95rem,.85rem + .3vw,1.1rem);line-height:1.6;margin:0;max-width:30rem;color:rgba(244,241,236,.9)}
+.deck-text.in>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.deck-text.in h2{animation-delay:.08s}.deck-text.in p{animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.deck-img{align-self:center;justify-self:end;margin:0;max-width:min(36rem,100%);background:rgba(10,10,10,.35);padding:.5rem;border-radius:4px;backdrop-filter:blur(6px)}
+.deck-img img{width:100%;max-height:56vh;object-fit:contain;border-radius:2px}
+.deck-img figcaption{font-size:.72rem;color:rgba(244,241,236,.75);padding:.4rem .1rem 0}
+.deck-img.in{animation:float-in 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes float-in{from{opacity:0;transform:perspective(900px) rotateY(-14deg) translateX(30px)}to{opacity:1;transform:none}}
+.deck-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.6rem;pointer-events:auto}
+.deck-links a{color:#111;background:var(--deck-accent);text-decoration:none;padding:.5rem .9rem;border-radius:3px;font-size:.9rem}
+.deck-bar{grid-column:1/-1;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;pointer-events:auto;font-size:.8rem}
+.deck-bar button{appearance:none;font:inherit;color:#f4f1ec;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);border-radius:3px;padding:.3rem .65rem;cursor:pointer;backdrop-filter:blur(6px)}
+.deck-bar button[aria-pressed="true"]{background:var(--deck-accent);color:#111;border-color:transparent}
+.deck-dots{display:flex;gap:.35rem}
+.deck-dots button{width:.6rem;height:.6rem;padding:0;border-radius:50%}
+.deck-dots button[aria-current="true"]{background:var(--deck-accent);border-color:transparent}
+.deck-sp{flex:1}
+@media (max-width:760px){.deck-ui{grid-template-columns:1fr;grid-template-rows:auto 1fr auto auto}.deck-img{grid-row:1;justify-self:start;max-width:80%}.deck-img img{max-height:28vh}.deck-text{grid-row:2}}
+@media (prefers-reduced-motion:reduce){.deck-text.in>*,.deck-img.in{animation:none}.deck-gl,.deck-ui{transition:none}}
+.loading{padding-block:4rem;color:var(--muted);font-family:var(--font-meta);font-size:.8rem;text-align:center}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile img{transition:none}}
+</style>
+
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#"><b>Demian Yuen</b></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#" data-nav="works">Works</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="https://www.instagram.com/studio_homotomo/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app"><div class="loading">Loading…</div></main>
+
+<footer class="foot"><div class="wrap"><span>© Demian Yuen · Studio Homotomo · Hong Kong</span><span>www.homotomo.com</span></div></footer>
+
+<script>
+(function(){
+  const app=document.getElementById('app');
+  // Digital Art appears as a filter once a work with that category is added to works.json
+  const ALL_CATS=['All','Digital Art','Chairs','Cabinets & Shelves','Tables','Small Carvings','Objects'];
+  let CATS=ALL_CATS;
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tileMedia=w=>w.video
+    ? `<video src="${w.video.src}" poster="${w.video.poster||w.tile}" muted loop playsinline ${reduce?'':'autoplay'} preload="metadata" aria-label="${esc(w.title)}"></video><span class="moving">MOVING</span>`
+    : `<img src="${w.tile}" alt="${esc(w.title)}" loading="lazy" width="900" height="675">`;
+  let WORKS=[], filter='All';
+  try{ filter=localStorage.getItem('homotomo-filter')||'All'; }catch(e){}
+  if(!CATS.includes(filter)) filter='All';
+
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const fmtDate=d=>{const [y,m]=d.split('-');return `${MONTHS[+m-1]} ${y}`;};
+
+  function setNav(which){
+    document.querySelectorAll('[data-nav]').forEach(a=>{
+      if(a.dataset.nav===which) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+  }
+
+  function home(){
+    setNav('works');
+    document.title='Demian Yuen';
+    const counts={}; WORKS.forEach(w=>counts[w.category]=(counts[w.category]||0)+1);
+    CATS=ALL_CATS.filter(c=>c==='All'||counts[c]);
+    if(!CATS.includes(filter)) filter='All';
+    const list=WORKS.filter(w=>filter==='All'||w.category===filter);
+    app.innerHTML=`
+      <div class="filters" role="group" aria-label="Filter by category">
+        ${CATS.map(c=>`<button type="button" data-cat="${c}" aria-pressed="${c===filter}">${c}<small>${c==='All'?WORKS.length:(counts[c]||0)}</small></button>`).join('')}
+      </div>
+      <section class="grid" aria-label="Works">
+        ${list.map(w=>`
+          <a class="tile" href="#w-${w.slug}">
+            ${tileMedia(w)}
+            <div class="cap"><h2>${esc(w.title)}</h2><div class="m">${esc(w.kind)}</div></div>
+          </a>`).join('')}
+      </section>`;
+    app.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>{
+      filter=b.dataset.cat; try{localStorage.setItem('homotomo-filter',filter);}catch(e){}
+      const y=window.scrollY; home(); window.scrollTo(0,y);
+    }));
+  }
+
+  function work(slug){
+    const i=WORKS.findIndex(w=>w.slug===slug);
+    if(i<0) return home();
+    if(WORKS[i].deck && window.Deck && window.Deck.has(WORKS[i].deck)){
+      if(!app.querySelector('.grid')) home();
+      document.title=WORKS[i].title+' · Demian Yuen';
+      window.Deck.open(WORKS[i].deck,()=>{ location.hash=''; });
+      return 'deck';
+    }
+    setNav('works');
+    const w=WORKS[i], prev=WORKS[(i-1+WORKS.length)%WORKS.length], next=WORKS[(i+1)%WORKS.length];
+    document.title=`${w.title} · Demian Yuen`;
+    const [hero,...rest]=w.images;
+    // rhythm: pairs side by side, a lone last image (or every landscape after a pair) goes full width
+    const figs=rest.map((im,k)=>{
+      const full = (rest.length%2===1 && k===rest.length-1) || rest.length===1;
+      return `<figure class="${full?'full':''}"><img src="${im.src}" alt="${esc(w.title)}${', image '+(k+2)}" loading="lazy" width="${im.w}" height="${im.h}"></figure>`;
+    }).join('');
+    app.innerHTML=`
+      <article class="work">
+        <div class="date">${fmtDate(w.date)}</div>
+        <h1 class="headline"><b>${esc(w.title)}</b>${esc(w.headline)}</h1>
+        <div class="hero">${w.video
+          ? `<video src="${w.video.src}" poster="${w.video.poster||hero.src}" controls muted loop playsinline ${reduce?'':'autoplay'} aria-label="${esc(w.title)}"></video>`
+          : `<img src="${hero.src}" alt="${esc(w.title)}" width="${hero.w}" height="${hero.h}">`}</div>
+        <dl class="meta">
+          <div><dt>Wood</dt><dd>${esc(w.materials)}</dd></div>
+          <div><dt>Year</dt><dd>${esc(w.year)}</dd></div>
+          <div><dt>Category</dt><dd>${esc(w.category)}</dd></div>
+        </dl>
+        <div class="draft"><b>Draft</b> The headline is a placeholder and the text below is translated from the opening of the Instagram post. Full text to come.</div>
+        <div class="story">
+          ${w.notes.map(n=>`<p>${esc(n.text)}…</p><p class="src">${fmtDate(n.date)} · <a href="https://www.instagram.com/p/${n.shortcode}/" target="_blank" rel="noopener">Read the original on Instagram</a></p>`).join('')}
+        </div>
+        ${figs?`<div class="gallery">${figs}</div>`:''}
+        <nav class="pn" aria-label="Previous and next work">
+          <a class="prev" href="#w-${prev.slug}"><small>Previous</small><span>${esc(prev.title)}</span></a>
+          <a class="next" href="#w-${next.slug}"><small>Next</small><span>${esc(next.title)}</span></a>
+        </nav>
+      </article>`;
+  }
+
+
+  // Demian's own words, translated from the Chinese captions of his Instagram posts
+  const NOTES=[
+    {t:'We hope to make objects with humanity, objects that carry human warmth. That is one of the reasons Studio Homotomo began.',w:'free-pricing',n:'Free Pricing Project',y:'2019',sc:'B2TOp7SgUlI'},
+    {t:'I love hugging people, because in a hug I feel a kind of communication between people that goes beyond words.',w:'hug-armchair',n:'Hug Armchair',y:'2021',sc:'CSwQjl-pswZ'},
+    {t:'I wanted a chair that carries what people carry, holding up the home like a small hill at your back. Mountains are born of the earth, and to the earth they return.',w:'hill-chair',n:'Hill Chair',y:'2021',sc:'CO7sUl2A_Kb'},
+    {t:'Every time I make a piece for someone, by the time it is finished it feels as if we have been talking for half a year. Sometimes you talk and I listen; sometimes I talk and you listen; sometimes we are both silent, and still we look at each other.',w:'round-tables',n:'A Family of Walnut and Oak Tables',y:'2021',sc:'CW5xoW0PmOJ'},
+    {t:'The negative space between the shelves shapes how we feel a space. Everything in horizontal balance gives people a sense of calm.',w:'begonia-walnut-cabinet',n:'Begonia Glass Walnut Cabinet',y:'2021',sc:'CSJRDjJpROv'},
+    {t:'As our times are, so are our chairs. A chair shapes the spirit of the people of its moment, and reflects the times they live in.',w:'high-chair',n:'High Chair',y:'2022',sc:'CdwZ2lfP2i4'},
+    {t:'After listening to their stories, something of the people stays behind in the studio. You cannot see it, yet you can feel that it is there.',w:'duomo-hug-chair',n:'Homotomo Hug Chair',y:'2022',sc:'CjzselBPYhW'},
+    {t:'So I gave the studio one rule: if I can carry it in my arms, I can make it.',w:'beacon-cabinet',n:'Beacons Everywhere',y:'2022',sc:'CaYzrpyv6rG'},
+    {t:'I believe love is the only thing that can travel beyond time and space. Little pieces of wood do not swing like the stock index. Your hands can hold them tight, and they hold your heart in turn.',w:'love-marks',n:'Marks to Find Each Other in the Next Life',y:'2024',sc:'C3UuZIZxLO8'},
+    {t:'When I want to think something through, I start working with my hands. The flow comes, and the answer no longer needs an answer. It all runs into the river called time.',w:'miss-mushroom',n:'Miss Mushroom',y:'2024',sc:'C3PcSPPP_uX'},
+  ];
+  function about(){
+    setNav('about');
+    document.title='About · Demian Yuen';
+    app.innerHTML=`
+      <figure class="about-hero">
+        <img src="img/about-elephants.jpg" alt="Two walnut elephants on a wooden stool in afternoon light" width="1080" height="608">
+        <figcaption><blockquote>Through making, I hope to bring a little warmth to the world.</blockquote><cite>Demian Yuen</cite></figcaption>
+      </figure>
+      <section class="about">
+        <div>
+          <h1>Demian Yuen</h1>
+          <p class="role">Artist based in Hong Kong</p>
+          <span class="redline" aria-hidden="true"></span>
+        </div>
+        <div class="body">
+          <p class="lede">Founder and Furniture Designer at Studio Homotomo, a design and technology studio.</p>
+          <p>I graduated in 2018 with a Bachelor of Arts in Creative Media from City University of Hong Kong.</p>
+          <p>I founded Studio Homotomo in 2020 and ran its labs division until 2023. In 2021 I joined the co-exhibition &ldquo;Made in Hong Kong&rdquo; Arts &amp; Crafts Exhibition, and from there I turned my practice from furniture design toward sculpture and generative media art.</p>
+          <p>My work spans from 2D data visualizations, especially maps, to immersive 3D terrain simulations, with a focus on theoretical physics, astronomy, flocking simulations and audio visualizations.</p>
+          <p>Currently I teach Generative Art in an Employees Retraining Board course.</p>
+          <dl class="contact">
+            <dt>Studio</dt><dd>Studio Homotomo</dd>
+            <dt>Instagram</dt><dd><a href="https://www.instagram.com/studio_homotomo/" target="_blank" rel="noopener">@studio_homotomo</a></dd>
+            <dt>Based in</dt><dd>Hong Kong</dd>
+          </dl>
+        </div>
+      </section>
+      <section class="notes" aria-labelledby="notes-h">
+        <h2 id="notes-h">From the workshop</h2>
+        <p class="sub">Words from my Instagram posts, translated from Chinese.</p>
+        <ol>${NOTES.map(n=>`<li><p>${esc(n.t)}</p><span class="by"><a href="#w-${n.w}">${esc(n.n)}</a> · ${n.y} · <a href="https://www.instagram.com/p/${n.sc}/" target="_blank" rel="noopener">Instagram</a></span></li>`).join('')}</ol>
+      </section>`;
+  }
+
+  function route(){
+    const h=location.hash.replace(/^#/,'');
+    if(window.Deck) window.Deck.close();
+    let r;
+    if(h==='about') about();
+    else if(h.startsWith('w-')) r=work(h.slice(2));
+    else home();
+    if(r!=='deck') window.scrollTo(0,0);
+  }
+
+  fetch('works.json').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d=>{ WORKS=d; route(); window.addEventListener('hashchange',route); })
+    .catch(()=>{ app.innerHTML='<div class="loading">Could not load the works. Please refresh the page.</div>'; });
+})();
+</script>
+
+</body>
+</html>
