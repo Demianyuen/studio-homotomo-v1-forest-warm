@@ -3,367 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Demian Yuen</title>
-<meta name="claude:search" content="Portfolio website of wooden furniture and small carvings by Demian Yuen of Studio Homotomo. Visitors browse furniture, artworks, exhibitions and collaborations as photos or as a list, open a work for its story and photos, and read about the maker. The home page opens on one cover photo of two wooden elephants. Pages open in Traditional Chinese with a switch to English. White pages, serif titles, photos standing on thin floor lines.">
-<meta name="description" content="Demian Yuen，香港藝術家，好木多磨工作室創辦人。家具與雕塑。Furniture and sculpture from Hong Kong.">
-<link rel="preload" href="fonts/hand.woff2" as="font" type="font/woff2" crossorigin>
+<title>Demian Yuen｜好木多磨工作室・香港木雕、手工家具與木製禮物</title>
+<meta name="description" content="香港藝術家 Demian Yuen 與好木多磨工作室的作品集：手工木雕、胡桃木和橡木家具，以及刻上名字的木製禮物。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://studio-homotomo-v1-forest-warm.vercel.app/">
+<link rel="alternate" hreflang="zh-Hant-HK" href="https://studio-homotomo-v1-forest-warm.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://studio-homotomo-v1-forest-warm.vercel.app/en">
+<link rel="alternate" hreflang="x-default" href="https://studio-homotomo-v1-forest-warm.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Demian Yuen">
+<meta property="og:locale" content="zh_HK">
+<meta property="og:title" content="Demian Yuen｜好木多磨工作室・香港木雕、手工家具與木製禮物">
+<meta property="og:description" content="香港藝術家 Demian Yuen 與好木多磨工作室的作品集：手工木雕、胡桃木和橡木家具，以及刻上名字的木製禮物。">
+<meta property="og:url" content="https://studio-homotomo-v1-forest-warm.vercel.app/">
+<meta property="og:image" content="https://studio-homotomo-v1-forest-warm.vercel.app/img/cover-v2-1920.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/hand.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Inter:wght@300;400;500&family=Noto+Sans+TC:wght@300;400&family=Noto+Serif+TC:wght@400&display=swap">
-<style>
-/* Every piece stands on a floor line. Photos in a row share one floor; captions sit under it.
-   White on purpose in both light and dark viewers, so the wood is the only warm colour. */
-:root{color-scheme:light;--ink:#1c1916;--soft:#6b655e;--floor:#c9c4bd;--red:#a3342b;
-  --serif:"EB Garamond","Noto Serif TC",Georgia,serif;--sans:"Inter","Noto Sans TC",system-ui,sans-serif;
-  --gut:max(clamp(18px,4vw,64px),env(safe-area-inset-left,0px))}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:15px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%;height:auto}
-:focus-visible{outline:2px solid var(--red);outline-offset:4px}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-
-.bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 2rem;padding:clamp(18px,2.4vw,34px) var(--gut) 0}
-@font-face{font-family:"Homotomo Hand";src:url(fonts/hand.woff2) format("woff2");font-display:swap}
-:root{--name:clamp(2.2rem,1.5rem + 2.4vw,3.9rem)}
-.brand{font:400 var(--name)/1 "Homotomo Hand",var(--serif);letter-spacing:.01em;white-space:nowrap}
-.bar nav{display:flex;flex-wrap:wrap;gap:0 1.6rem}
-.bar nav a,.tools button{display:inline-block;padding:.7rem 0;color:var(--soft)}
-.bar nav a:hover,.tools button:hover,.bar nav [aria-current],.tools [aria-pressed=true]{color:var(--ink)}
-.bar nav [aria-current],.tools [aria-pressed=true]{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:.4em}
-main{padding:0 var(--gut);min-height:100vh}
-
-.sec{margin:clamp(40px,5vw,80px) 0 0;font:500 clamp(1.3rem,1.1rem + .6vw,1.7rem)/1.4 var(--serif)}.sec.more{margin-top:clamp(96px,12vw,190px)}
-.tools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 3rem;margin-top:clamp(10px,2vw,28px);font-size:.9rem}
-.tools div{display:flex;flex-wrap:wrap;gap:0 1.3rem}
-
-/* cover: one photo fills the first screen and runs up behind the bar; the works begin below it */
-.on-cover .bar{position:absolute;inset:0 0 auto;z-index:2}
-.on-cover .bar nav a{color:var(--ink)}
-.hero{position:relative;margin:0 calc(var(--gut)*-1)}
-.cover{display:block;position:relative;height:100vh;height:100svh;min-height:380px}
-.cover:focus-visible{outline:3px solid var(--ink);outline-offset:-8px}
-.cover:focus-visible::after{content:"";position:absolute;inset:0;border:5px solid #fff;pointer-events:none}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
-[tabindex="-1"]:focus{outline:none}
-.cover img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-#works{padding-top:1px}
-/* rows of works */
-.row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1px auto;column-gap:clamp(16px,2.4vw,40px);margin-top:clamp(56px,8vw,128px)}
-.row:first-of-type{margin-top:clamp(20px,3vw,44px)}
-.row::before{content:"";grid-row:2;grid-column:1/-1;background:var(--floor)}
-.piece{display:grid;grid-row:1/4;grid-template-rows:subgrid}
-.piece img{grid-row:1;align-self:end;width:100%}
-.piece i{grid-row:2;height:3px;margin-top:-1px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.piece:hover i,.piece:focus-visible i{transform:none}
-.cap{grid-row:3;padding-top:.8rem}
-.cap h2{display:block;margin:0;font:500 clamp(1.2rem,1.05rem + .5vw,1.5rem)/1.2 var(--serif);text-wrap:balance}
-.cap span{display:block;margin-top:.25rem;font-size:.86rem;color:var(--soft)}
-/* column spans; the script picks one per photo from its proportions */
-.s2{grid-column-end:span 2}.s3{grid-column-end:span 3}.s4{grid-column-end:span 4}.s5{grid-column-end:span 5}.s6{grid-column-end:span 6}.s7{grid-column-end:span 7}.s8{grid-column-end:span 8}.s9{grid-column-end:span 9}
-.f1{grid-column-start:1}.f2{grid-column-start:2}.f3{grid-column-start:3}.f4{grid-column-start:4}.f5{grid-column-start:5}.f6{grid-column-start:6}.f7{grid-column-start:7}.f8{grid-column-start:8}.f9{grid-column-start:9}.f10{grid-column-start:10}.f11{grid-column-start:11}
-.page{margin-top:clamp(20px,3vw,44px)}
-.page h1{font-size:clamp(2rem,1.5rem + 1.6vw,3rem)}
-.page p{max-width:38rem;margin:.7rem 0 0}
-.shows{list-style:none;margin:clamp(28px,4vw,56px) 0 0;padding:0}
-.shows li{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:0 1.5rem;padding:.9rem 0;border-top:1px solid var(--floor)}
-.shows h2{display:block;margin:0;font:500 1.35rem/1.25 var(--serif)}
-.shows span{color:var(--soft);font-size:.9rem}
-
-/* list */
-.list{list-style:none;margin:clamp(20px,3vw,44px) 0 0;padding:0;border-top:1px solid var(--floor)}
-.list a{display:grid;grid-template-columns:84px minmax(0,1.4fr) minmax(0,1fr) 6.5rem;gap:0 1.5rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--floor)}
-.list a:hover{border-bottom-color:var(--red)}
-.list img{width:84px;height:63px;object-fit:cover}
-.list h2{margin:0;font:500 1.35rem/1.2 var(--serif)}
-.list span{font-size:.86rem;color:var(--soft)}
-.list .y{text-align:right}
-
-/* one work */
-.work{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,88px);margin-top:clamp(28px,4vw,64px);align-items:start}
-.text{position:sticky;top:2rem}
-h1{font:500 clamp(2.1rem,1.5rem + 2vw,3.3rem)/1.05 var(--serif);letter-spacing:-.01em;margin:0;text-wrap:balance}
-
-.text dl{margin:0 0 1.6rem;font-size:.9rem}
-.text dl div{display:grid;grid-template-columns:5rem 1fr;padding:.45rem 0;border-top:1px solid var(--floor)}
-dt{color:var(--soft)}dd{margin:0}
-.text p{margin:0 0 .5rem}
-.text .lead,.body .lead{font:400 1.3rem/1.4 var(--serif);margin:1.1rem 0 1.6rem}
-.text .src{color:var(--soft);font-size:.86rem;margin-bottom:1.3rem}
-.src a,.body a,.by a{text-decoration:underline;text-decoration-color:var(--floor);text-underline-offset:.25em}
-.src a:hover,.body a:hover,.by a:hover{text-decoration-color:var(--red)}
-.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,60px) clamp(12px,1.6vw,26px)}
-.shots figure{margin:0;align-self:end;border-bottom:1px solid var(--floor)}
-.shots .full{grid-column:1/-1}
-.shots img{width:100%}
-.shots figure:has(figcaption){border:0}.shots figure:has(figcaption) img{border-bottom:1px solid var(--floor)}
-.shots figcaption{padding-top:.5rem;font-size:.86rem;line-height:1.5;color:var(--soft);min-height:2.1rem}
-.ask{display:inline-block;margin-top:1.4rem;padding:.7rem 0;border-bottom:2px solid var(--red)}
-.pn{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:clamp(56px,8vw,120px)}
-.pn a{border-top:1px solid var(--floor);padding-top:.8rem}
-.pn a:hover{border-top-color:var(--red)}
-.pn a+a{text-align:right}
-.pn small{display:block;font-size:.86rem;color:var(--soft)}
-.pn span{font:500 1.4rem/1.2 var(--serif)}
-
-/* about */
-.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,88px);margin-top:clamp(20px,3vw,44px);align-items:end}
-.about figure{margin:0;border-bottom:1px solid var(--floor)}
-.about img{width:100%}
-.body p{margin:0 0 1rem;max-width:36rem}
-.quote{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,88px);align-items:end;margin-top:clamp(64px,9vw,140px)}
-.quote p{margin:0;font:500 clamp(1.7rem,1.2rem + 1.9vw,2.9rem)/1.12 var(--serif);text-wrap:balance}
-.quote img{width:100%;border-bottom:1px solid var(--floor)}
-.notes{margin-top:clamp(64px,9vw,140px)}
-.notes h2{font:500 clamp(1.6rem,1.3rem + 1vw,2.2rem)/1.1 var(--serif);margin:0}
-.notes>p{color:var(--soft);margin:.4rem 0 1.6rem;font-size:.9rem}
-.notes ol{list-style:none;margin:0;padding:0;columns:2;column-gap:clamp(28px,5vw,88px)}
-.notes li{break-inside:avoid;border-top:1px solid var(--floor);padding:1rem 0 1.8rem}
-.notes li p{margin:0 0 .6rem;font:400 1.25rem/1.42 var(--serif)}
-.by{font-size:.86rem;color:var(--soft)}
-
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 2rem;margin-top:clamp(64px,9vw,140px);padding:1.2rem var(--gut) 2.4rem;font-size:.86rem;color:var(--soft)}
-.msg{padding:5rem 0;color:var(--soft)}
-
-/* Chinese pages: Japanese-style setting. Light Ming type, small sizes, wide tracking, tall lines;
-   vertical text only on the cover and for the name of a work. English pages keep their own setting. */
-:lang(zh){--soft:#575047}
-:lang(zh) body{font-size:14px;font-weight:300;line-height:2.1;letter-spacing:.08em}
-:lang(zh) .foot{letter-spacing:0}:lang(zh) .foot{letter-spacing:.06em}
-:lang(zh) .bar nav a{letter-spacing:.14em}
-:lang(zh) h1,:lang(zh) .sec,:lang(zh) .cap h2,:lang(zh) .list h2,:lang(zh) .shows h2,:lang(zh) .pn span,:lang(zh) .notes h2,:lang(zh) .quote p{font-weight:400;letter-spacing:.14em;line-height:1.7}
-:lang(zh) .page h1{font-size:clamp(1.5rem,1.3rem + .7vw,1.9rem)}
-:lang(zh) .page p{line-height:2.2;margin-top:.9rem}
-:lang(zh) .cap{padding-top:1rem}
-:lang(zh) .cap h2{font-size:1.08rem}:lang(zh) .cap span{font-size:.8rem;margin-top:.1rem}
-:lang(zh) .list h2,:lang(zh) .shows h2,:lang(zh) .pn span{font-size:1.1rem}
-:lang(zh) .lead{font-weight:400;font-size:1.06rem;line-height:2.15;letter-spacing:.1em;margin-top:0}
-:lang(zh) .text dl{font-size:.86rem}:lang(zh) .text .src{font-size:.8rem}
-:lang(zh) .text p{line-height:2.2}
-:lang(zh) .text{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,2.4vw,38px);align-items:start}
-:lang(zh) .text h1{writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;font-size:clamp(1.6rem,1.35rem + .8vw,2.05rem);line-height:1.2;letter-spacing:.22em}
-:lang(zh) .body h1{letter-spacing:0;font-weight:500;line-height:1.2;margin-bottom:1.2rem}
-:lang(zh) .quote p{word-break:keep-all;overflow-wrap:anywhere;font-size:clamp(1.3rem,1.05rem + 1vw,1.8rem);line-height:2.1}
-:lang(zh) .notes h2{font-size:1.5rem}
-:lang(zh) .notes li p{font-weight:400;font-size:1.02rem;line-height:2.15;letter-spacing:.08em}
-/* the line starts under the gap between "Demian" and "Yuen", measured in the name's own size */
-.say{position:absolute;margin:0;pointer-events:none;top:clamp(104px,15vh,170px);left:calc(var(--gut) + 2.13*var(--name));white-space:nowrap;font:400 clamp(2.1rem,1.3rem + 2.3vw,3.7rem)/1.45 "Homotomo Hand",var(--serif);letter-spacing:.06em;color:var(--ink)}
-:lang(en) .say{font-size:clamp(1.9rem,1.2rem + 2.1vw,3.4rem);letter-spacing:.01em}
-@media(max-width:760px) and (orientation:portrait){.say,:lang(en) .say{top:112px;font-size:min(calc((100vw - 110px)/9),2.7rem);letter-spacing:.02em}:lang(en) .say{letter-spacing:0}}
-/* the English menu takes two lines on phones */
-@media(max-width:480px) and (orientation:portrait){:lang(en) .say{top:130px;line-height:1.2}}
-@media(max-height:480px){.say,:lang(en) .say{top:70px;font-size:1.6rem}}
-#lang{padding:.7rem 0;color:var(--soft)}#lang:hover{color:var(--ink)}
-.on-cover #lang{color:var(--ink)}
-
-@media(max-width:760px){
-  #lang{padding:.45rem 0}
-  /* phones: selected works one per line, all other lists in two even columns */
-  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 14px;margin-top:20px}
-  .grid.big{grid-template-columns:minmax(0,1fr);gap:44px}
-  .row{display:contents}.row::before{content:none}
-  .grid .piece{display:block;grid-column:auto;grid-row:auto}
-  .grid:not(.big) .piece img{aspect-ratio:1;object-fit:cover}
-  .piece i{display:block;height:1px;margin:0;background:var(--floor);transform:none}
-  .grid.big .piece i{margin:0 calc(var(--gut)*-1)}
-  .grid.big .tiny img{width:70%}
-  .sec{margin-top:44px}.sec.more{margin-top:84px}
-  .grid:not(.big) .cap{padding-top:.6rem}.grid:not(.big) .cap h2{font-size:1rem;letter-spacing:.06em;line-height:1.55}
-  .by a,.src a,.foot>*,.body p a{padding:.7rem 0}
-  .shows li{grid-template-columns:minmax(0,1fr)}
-  .bar nav{gap:0 1rem}.bar nav a{padding:.45rem 0}
-  .cover img{object-position:79% 50%}
-  .work,.about,.quote{grid-template-columns:minmax(0,1fr)}
-  .text{position:static}
-  .notes ol{columns:1}
-  .list a{grid-template-columns:64px minmax(0,1fr) auto;gap:0 1rem}
-  .list img{width:64px;height:52px}
-  .list .m{grid-column:2;grid-row:2}.list img{grid-row:1/3}.list .y{grid-row:1;grid-column:3}
-  .list h2{font-size:1.2rem}
-}
-@media(prefers-reduced-motion:reduce){.piece i{transition:none}}
-</style>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://studio-homotomo-v1-forest-warm.vercel.app/#site","name":"Demian Yuen","alternateName":["好木多磨","好木多磨工作室","Studio Homotomo"],"url":"https://studio-homotomo-v1-forest-warm.vercel.app/","inLanguage":["zh-Hant-HK","en"],"publisher":{"@id":"https://studio-homotomo-v1-forest-warm.vercel.app/#studio"}},{"@type":"Organization","@id":"https://studio-homotomo-v1-forest-warm.vercel.app/#studio","name":"Studio Homotomo","alternateName":"好木多磨工作室","url":"https://studio-homotomo-v1-forest-warm.vercel.app/","foundingDate":"2020","founder":{"@id":"https://studio-homotomo-v1-forest-warm.vercel.app/#demian"},"areaServed":"Hong Kong","address":{"@type":"PostalAddress","addressCountry":"HK"},"sameAs":["https://www.instagram.com/studio_homotomo/"],"image":"https://studio-homotomo-v1-forest-warm.vercel.app/img/cover-v2-1920.jpg","description":"香港木雕和木工工作室，手工製作木雕、家具和木製禮物。"},{"@type":"Person","@id":"https://studio-homotomo-v1-forest-warm.vercel.app/#demian","name":"Demian Yuen","url":"https://studio-homotomo-v1-forest-warm.vercel.app/about","jobTitle":"藝術家、家具設計師","worksFor":{"@id":"https://studio-homotomo-v1-forest-warm.vercel.app/#studio"},"alumniOf":"City University of Hong Kong","image":"https://studio-homotomo-v1-forest-warm.vercel.app/img/about-demian.jpg","sameAs":["https://www.instagram.com/studio_homotomo/"]}]}</script>
 </head>
-<body>
-<header class="bar"><a class="brand" href="#">Demian Yuen</a>
-<nav aria-label="主選單"><a href="#shop" data-nav="shop">家具</a><a href="#artworks" data-nav="artworks">作品</a><a href="#exhibitions" data-nav="exhibitions">展覽</a><a href="#collaborations" data-nav="collaborations">合作</a><a href="#about" data-nav="about">關於</a><button type="button" id="lang" lang="en" aria-label="Switch to English">EN</button></nav></header>
-<main id="app"><p class="msg">載入中…</p></main>
-<footer class="foot"><span id="own">© Demian Yuen，好木多磨工作室，香港</span><a href="https://www.instagram.com/studio_homotomo/" target="_blank" rel="noopener">Instagram</a><span>www.homotomo.com</span></footer>
-<script>
-(function(){
-  const app=document.getElementById('app');
-  const FURNITURE=['Chairs','Cabinets & Shelves','Tables'];
-  // The menu. A work can stand on more than one page; edit the lists to move it.
-  // Text pairs are [繁體中文, English].
-  const PAGES={
-    shop:{title:['家具','Furniture'],text:['椅子、櫃子和桌子，每一件都在香港手造。想查詢某件作品，可以在 Instagram 找我喔。','Chairs, cabinets and tables, each made by hand in Hong Kong. Write to me on Instagram to ask about a piece.'],
-      has:w=>FURNITURE.includes(w.category)||['baby-cot','cat-tub'].includes(w.slug)},
-    artworks:{title:['作品','Works'],text:['小木雕與花器，可以觀看，也可以握在手裡。','Small carvings and vessels, made for looking at and for holding.'],
-      has:w=>['Small Carvings','Sculpture','Digital Art'].includes(w.category)||['hill-vases','waiting'].includes(w.slug)},
-    exhibitions:{title:['展覽','Exhibitions'],shows:[
-        [['2023年','2023'],['同舟共濟','In the Same Boat'],['於金鐘統一中心展出','Shown at United Centre, Admiralty']],
-        [['2021年12月','December 2021'],['在廢墟尋找重生','Searching for Rebirth in the Ruins'],['喃 × 好木多磨微展覽，12月18日至26日','Micro-exhibition, Nam Nam × Studio Homotomo, 18 to 26 December']],
-        [['2021年','2021'],['「Made in Hong Kong」香港製工藝展','“Made in Hong Kong” Arts & Crafts Exhibition'],['聯展','Co-exhibition']],
-        [['2019年2月','February 2019'],['人類紀的序曲','Prelude to the Anthropocene'],['與 Wewah 合作的彩繪鋼琴，於添馬公園展出','Painted piano with Wewah, shown at Tamar Park']]],
-      has:w=>['boy-on-mushroom-cloud','in-the-same-boat','anthropocene-prelude'].includes(w.slug)},
-    collaborations:{title:['合作','Collaborations'],text:['與書店、朋友，或把作品帶回家的人一起完成的作品。','Work shaped together with a bookshop, a friend, or the person who took the piece home.'],
-      has:w=>['boy-on-mushroom-cloud','hill-vases','anthropocene-prelude','free-pricing','elephants-on-cloud'].includes(w.slug)},
-  };
-  const GROUPS={'All':'全部','Chairs':'椅子','Cabinets & Shelves':'櫃與架','Tables':'桌几'};
-  const IG='https://www.instagram.com/';
-  let WORKS=[], view='photos', group='All', lang='zh';   // Traditional Chinese unless the visitor chose English
-  const t=(zh,en)=>lang==='zh'?zh:en, pick=a=>t(a[0],a[1]);
-  const of=(w,k)=>lang==='zh'&&w.zh&&w.zh[k]||w[k];
-  try{ view=localStorage.getItem('homotomo-view')||view; if(localStorage.getItem('homotomo-lang')==='en')lang='en'; }catch(e){}
-  const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  const when=d=>{const [y,m]=d.split('-');if(lang==='zh')return y+'年'+(+m)+'月';return MONTHS[+m-1]+' '+y;};
-  function nav(which){document.querySelectorAll('[data-nav]').forEach(a=>{
-    if(a.dataset.nav===which)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
-
-  // Photo sizes: pieces sharing a floor get about the same visual area whatever their shape,
-  // then one of them is made larger so the row has a lead. No photo stands taller than about
-  // two thirds of a laptop screen (6 columns for a square, 9 for a wide one).
-  const FIRST=[[1],[1.1,.9]], LEADS=[[1.35,.8],[.85,1.15,.85],[.8,1.3],[1]];
-  // On the home page small objects take less room than furniture, as they do in real life.
-  const tiny=w=>PAGES.artworks.has(w);
-  function photos(list,LEAD=LEADS,home=false){
-    let html=`<div class="grid${LEAD===FIRST||list.length<4?' big':''}">`,i=0,r=0;
-    while(i<list.length){
-      const lead=LEAD[r%LEAD.length], set=list.slice(i,i+lead.length), n=set.length, sm=set.map(w=>home&&tiny(w));
-      const ratio=set.map(w=>w.images[0].w/w.images[0].h);
-      const want=ratio.map((q,k)=>lead[k]*(sm[k]?.6:1)*Math.sqrt(q)), sum=want.reduce((a,b)=>a+b,0);
-      const room=n===1?9:13-n;
-      const span=ratio.map((q,k)=>Math.max(home&&!sm[k]?3:2,Math.min(sm[k]?Math.round(3.6*Math.sqrt(q)):9,Math.floor(6.2*q),Math.floor(room*want[k]/sum))));
-      const used=span.reduce((a,b)=>a+b,0), gap=n>1?Math.floor((12-used)/(n-1)):0;
-      let at=n===1?(list.length===1?1:Math.floor((12-used)/2)+1):1;
-      html+='<div class="row">'+set.map((w,k)=>{
-        const m=w.images[0], start=(k===n-1&&n>1)?13-span[k]:at; at+=span[k]+gap;
-        const small=n>1&&lead[k]<1?' small'+(k===n-1?' right':''):'';
-        return `<a class="piece f${start} s${span[k]}${small}${sm[k]?' tiny':''}" href="#w-${w.slug}"><img src="${m.src}" alt="" width="${m.w}" height="${m.h}" loading="lazy"><i></i><div class="cap"><h2>${esc(of(w,'title'))}</h2><span>${esc(of(w,'materials'))}${t('，',', ')}${esc(w.year)}</span></div></a>`;
-      }).join('')+'</div>';
-      i+=n; r++;
-    }
-    return html+'</div>';
-  }
-  const table=list=>'<ul class="list">'+list.map(w=>`<li><a href="#w-${w.slug}"><img src="${w.images[0].src}" alt="" loading="lazy" width="84" height="63"><h2>${esc(of(w,'title'))}</h2><span class="m">${esc(of(w,'materials'))}</span><span class="y">${esc(w.year)}</span></a></li>`).join('')+'</ul>';
-
-  // Upright phones get their own crop of the cover, framed exactly as the wide file would be
-  const cover=()=>`<h1 class="vh" tabindex="-1">${t('Demian Yuen，好木多磨工作室','Demian Yuen, Studio Homotomo')}</h1><div class="hero"><a class="cover" href="#works" aria-label="${t('看全部作品','See all pieces')}"><picture><source media="(max-width:760px) and (max-aspect-ratio:3/4)" srcset="img/cover-v2-phone-810.jpg 810w, img/cover-v2-phone-1148.jpg 1148w" sizes="max(100vw, 75vh)" width="1148" height="1530"><img src="img/cover-v2-1920.jpg" srcset="img/cover-v2-1920.jpg 1920w, img/cover-v2-2720.jpg 2720w" sizes="max(100vw, 178vh)" fetchpriority="high" alt="${t('午後陽光下，一大一小兩隻胡桃木大象站在木雲上，放在小山形的椅子上','A big and a small walnut elephant on a wooden cloud, standing on a hill-shaped stool in afternoon light')}" width="2720" height="1530"></picture></a><p class="say">${t('希望透過創作，<br>為世界帶來一點溫暖。','Through making, I hope to bring<br>a little warmth to the world.')}</p></div>`;
-  // Draws the home page (no key) or one of the menu pages
-  function page(key){
-    const p=PAGES[key]; nav(key||''); document.title=(p?pick(p.title)+' · ':'')+'Demian Yuen';
-    const all=p?WORKS.filter(p.has):WORKS;
-    const groups=key==='shop'?['All',...FURNITURE]:['All'];
-    if(!groups.includes(group)) group='All';
-    const list=all.filter(w=>group==='All'||w.category===group);
-    const feat=list.filter(w=>w.featured), split=!p&&view==='photos'&&feat.length>0;
-    const btn=(k,v,label,on)=>`<button type="button" data-${k}="${esc(v)}" aria-pressed="${on}">${esc(label)}</button>`;
-    app.innerHTML=(p?`<div class="page"><h1>${esc(pick(p.title))}</h1>${p.text?`<p>${esc(pick(p.text))}</p>`:''}${p.shows?`<ul class="shows">${p.shows.map(s=>`<li><span>${esc(pick(s[0]))}</span><div><h2>${esc(pick(s[1]))}</h2><span>${esc(pick(s[2]))}</span></div></li>`).join('')}</ul>`:''}</div>`:cover())+
-      `<section id="works" tabindex="-1" aria-label="${t('作品圖片','Pieces')}">${split?`${photos(feat,FIRST,true)}<h2 class="sec more">${t('更多作品','More works')}</h2>`:''}${all.length>2?`<div class="tools">
-      ${groups.length>1?`<div role="group" aria-label="${t('分類','Filter')}">${groups.map(g=>btn('group',g,t(GROUPS[g],g),g===group)).join('')}</div>`:'<div></div>'}
-      <div role="group" aria-label="${t('顯示方式','View')}">${btn('view','photos',t('圖片','Photos'),view==='photos')+btn('view','list',t('列表','List'),view==='list')}</div></div>`:''}
-      ${view==='list'&&all.length>2?table(list):photos(split?list.filter(w=>!w.featured):list,LEADS,split)}</section>`;
-    app.querySelectorAll('.tools button').forEach(b=>b.addEventListener('click',()=>{
-      const k=b.dataset.group?'group':'view', v=b.dataset[k];
-      if(k==='group')group=v;else{view=v;save('homotomo-view',v);}
-      page(key);
-      [...app.querySelectorAll('.tools button')].find(x=>x.dataset[k]===v).focus({preventScroll:true});
-    }));
-  }
-
-  function work(slug){
-    const i=WORKS.findIndex(w=>w.slug===slug); if(i<0) return page();
-    const n=WORKS.length,w=WORKS[i],prev=WORKS[(i-1+n)%n],next=WORKS[(i+1)%n];
-    const from=Object.keys(PAGES).find(k=>PAGES[k].has(w)); nav(PAGES[last]&&PAGES[last].has(w)?last:from); document.title=of(w,'title')+' · Demian Yuen';
-    // a wide first photo leads at full width; upright and square ones go side by side
-    const wide=!w.pair&&(w.images[0].w/w.images[0].h>1.1||w.images.length===1), odd=(w.images.length-(wide?1:0))%2===1;
-    app.innerHTML=`<article class="work">
-      <div class="text"><h1>${esc(of(w,'title'))}</h1><div>
-        <p class="lead">${esc(of(w,'title')+of(w,'headline'))}</p>
-        <dl><div><dt>${t('材料','Material')}</dt><dd>${esc(of(w,'materials'))}</dd></div><div><dt>${t('年份','Year')}</dt><dd>${esc(w.year)}</dd></div><div><dt>${t('類別','Type')}</dt><dd>${esc(of(w,'kind'))}</dd></div></dl>
-        ${w.notes.map(n=>`<p>${esc(t(n.zh||n.text,n.text))}</p><p class="src">${when(n.date)}${t('，節錄自 ',', translated from ')}<a href="${IG}p/${n.shortcode}/" target="_blank" rel="noopener">${t('Instagram 帖子','the Instagram post')}</a></p>`).join('')}
-        ${PAGES.shop.has(w)?`<a class="ask" href="${IG}studio_homotomo/" target="_blank" rel="noopener">${t('在 Instagram 查詢這件作品','Ask about this piece on Instagram')}</a>`:''}
-      </div></div>
-      <div class="shots">${w.images.map((m,k)=>`<figure class="${(wide&&k===0)||(odd&&k===w.images.length-1&&m.w/m.h>1.1)?'full':''}"><img src="${m.src}" alt="${esc(of(w,'title'))}${t('，圖片 ',', image ')}${k+1}" width="${m.w}" height="${m.h}" ${k?'loading="lazy"':''}>${m.cap?`<figcaption>${esc(pick(m.cap))}</figcaption>`:''}</figure>`).join('')}</div>
-    </article>
-    <nav class="pn" aria-label="${t('上一件和下一件作品','Previous and next work')}"><a href="#w-${prev.slug}"><small>${t('上一件','Previous')}</small><span>${esc(of(prev,'title'))}</span></a><a href="#w-${next.slug}"><small>${t('下一件','Next')}</small><span>${esc(of(next,'title'))}</span></a></nav>`;
-  }
-
-  // Demian's own words from Instagram: z is the original Chinese, t the English translation
-  const NOTES=[
-    {t:'We hope to make objects with humanity, objects that carry human warmth. That is one of the reasons Studio Homotomo began.',w:'free-pricing',n:'Free Pricing Project',y:'2019',sc:'B2TOp7SgUlI',z:'我們希望能夠製作具有人性，具有人的溫度的器物，這是成立好木多磨其中的初心。'},
-    {t:'I love hugging people, because in a hug I feel a kind of communication between people that goes beyond words.',w:'hug-armchair',n:'Hug Armchair',y:'2021',sc:'CSwQjl-pswZ',z:'我十分喜歡跟人擁抱，因為擁抱時，深深感覺到人與人之間超越言語的溝通。'},
-    {t:'Mountains are born of the earth, and to the earth they return. In living, people and nature live together, lean on one another, and draw life from each other’s character. I think this is the feeling I want to bring to people through objects.',w:'hill-chair',n:'Hill Chair',y:'2021',sc:'CO7sUl2A_Kb',z:'山生於土地，也歸於土地。在生的過程裡，人與自然一起活著，彼此相互依靠著，並從大家的個性中獲得生命能量，想來這便是我想透過器物所帶給人的感受了吧。'},
-    {t:'Sometimes you talk a lot and I listen; or I talk, and you listen patiently too; and sometimes we are both silent, and still we look at each other.',w:'round-tables',n:'A Family of Walnut and Oak Tables',y:'2021',sc:'CW5xoW0PmOJ',z:'有時候你們說得多時，我便在聽；或是我在說時，你們也耐心在聽；也有時候是彼此也在沉默著，但仍然凝視著對方。'},
-    {t:'The negative space between the shelves is key to how the eye feels a space. Everything in horizontal balance gives people a sense of steadiness and calm.',w:'begonia-walnut-cabinet',n:'Begonia Glass Walnut Cabinet',y:'2021',sc:'CSJRDjJpROv',z:'層板與層板之間形成的負空間對人的視覺起了很關鍵的空間感受，一切橫向平衡的事物，能給予人平穩安心的感覺。'},
-    {t:'As our times are, so are our chairs.',w:'high-chair',n:'High Chair',y:'2022',sc:'CdwZ2lfP2i4',z:'我們的時代怎樣，我們的椅子便是怎樣。'},
-    {t:'Something of their character and their thoughts stays behind in the studio. You cannot see it, yet you can feel that it is there, like breath, flickering among murmurs.',w:'duomo-hug-chair',n:'Homotomo Hug Chair',y:'2022',sc:'CjzselBPYhW',z:'他們的個性、特質與心念也會留在工作室裡頭，那是看不到的，卻又讓人感知到存在的東西，像氣一樣，閃爍在呢喃囈語間。'},
-    {t:'I gave the studio one rule: if I can carry it in my arms, I can make it. If I can’t, I won’t.',w:'beacon-cabinet',n:'Beacons Everywhere',y:'2022',sc:'CaYzrpyv6rG',z:'給工作室定下規則，只要是一個小磨能抱得起的，便能作，抱不起的，便不作了。'},
-    {t:'Little pieces of wood do not swing like the Hang Seng Index. At least your hands can hold them tight, and the wood wraps around your heart in turn, and steadies it.',w:'love-marks',n:'Marks to Find Each Other in the Next Life',y:'2024',sc:'C3UuZIZxLO8',z:'小木頭不會像恆指股市指數那樣劇烈波動，至少你的雙手緊緊握住了它們，小木頭也同樣包裹著你的心靈，安穩著你的心靈。'},
-    {t:'When I want to think something through, I start working with my hands. The flow comes, and the “answer” no longer has an answer. It all runs into the river called “time”.',w:'miss-mushroom',n:'Miss Mushroom',y:'2024',sc:'C3PcSPPP_uX',z:'當想「想」東西時，便動手。心流便出來，「答案」也不再有答案。它們通通都流進了去名為「時間」的河。'},
-  ];
-  function about(){
-    nav('about'); document.title=t('關於','About')+' · Demian Yuen';
-    app.innerHTML=`<section class="about">
-      <figure><img src="img/about-demian.jpg" alt="${t('Demian 在工作室天台，倚著親手造的大型白橡木龍貓仔','Demian on the workshop rooftop, leaning on a large white oak creature made in the studio')}" width="1440" height="1280"></figure>
-      <div class="body"><h1>Demian Yuen</h1>
-        ${t(`<p class="lead">香港藝術家，好木多磨工作室（Studio Homotomo）創辦人及家具設計師。工作室結合設計與科技。</p>
-        <p>2018 年畢業於香港城市大學，取得創意媒體文學士學位。</p>
-        <p>2020 年，創立好木多磨工作室，並主理其實驗部門至 2023 年。2021 年，參加了聯展「Made in Hong Kong」香港製工藝展，自此由家具設計轉向雕塑。</p>
-        <p>現在是 AI 課程導師，同時探索功能性雕塑與雕塑性家具之間的界線。</p>`,`<p class="lead">Artist based in Hong Kong. Founder and Furniture Designer at Studio Homotomo, a design and technology studio.</p>
-        <p>Demian graduated in 2018 with a Bachelor of Arts in Creative Media from City University of Hong Kong.</p>
-        <p>Demian founded Studio Homotomo in 2020 and ran its labs division until 2023. In 2021 came the co-exhibition &ldquo;Made in Hong Kong&rdquo; Arts &amp; Crafts Exhibition, and from there a turn from furniture design toward sculpture.</p>
-        <p>Demian now teaches AI courses, while exploring the boundary between functional sculpture and sculptural furniture.</p>`)}
-        <p><a href="${IG}studio_homotomo/" target="_blank" rel="noopener">@studio_homotomo</a></p></div>
-    </section>
-    <section class="quote"><p>${t('希望透過創作，為世界帶來一點溫暖。','Through making, I hope to bring a little warmth to the world.')}</p><img src="img/about-three-elephants.jpg" alt="${t('圓木椅上的三隻胡桃木小象','Three small walnut elephants on a round wooden stool')}" width="1440" height="810" loading="lazy"></section>
-    <section class="notes"><h2>${t('工作室札記','From the workshop')}</h2><p>${t('節錄自我的 Instagram 帖子。','Words from my Instagram posts, translated from Chinese.')}</p>
-      <ol>${NOTES.map(n=>`<li><p>${esc(t(n.z,n.t))}</p><span class="by"><a href="#w-${n.w}">${esc(of(WORKS.find(w=>w.slug===n.w),'title'))}</a>${t('，',', ')}${n.y}${t('，',', ')}<a href="${IG}p/${n.sc}/" target="_blank" rel="noopener">Instagram</a></span></li>`).join('')}</ol></section>`;
-  }
-
-  let last='', started=false;
-  const seen={};   // scroll position per page, so coming back from a work returns to the same spot
-  const isList=h=>h===''||h==='works'||Object.hasOwn(PAGES,h);
-  const has=h=>Object.hasOwn(PAGES,h);
-  const onCover=h=>!(h==='about'||has(h)||WORKS.some(w=>'w-'+w.slug===h)||(!WORKS.length&&h.startsWith('w-')));
-  function draw(h){
-    document.body.classList.toggle('on-cover',onCover(h));
-    if(h==='about')about();else if(h.startsWith('w-'))work(h.slice(2));else page(has(h)?h:'');
-  }
-  function route(){
-    const h=location.hash.slice(1); draw(h);
-    if(isList(h)&&last.startsWith('w-')&&seen[h])window.scrollTo(0,seen[h]);
-    else if(h==='works')document.getElementById('works').scrollIntoView();
-    else window.scrollTo(0,0);
-    // keyboard and screen reader users continue from the new page, or from the work they came back from
-    if(started){
-      const back=isList(h)&&last.startsWith('w-')&&app.querySelector('a[href="#'+last+'"]');
-      const to=back||(h==='works'?document.getElementById('works'):app.querySelector('h1'));
-      if(to){if(!back)to.tabIndex=-1;to.focus({preventScroll:true});}
-    }
-    started=true; last=h;
-  }
-  const LABEL={shop:PAGES.shop.title,artworks:PAGES.artworks.title,exhibitions:PAGES.exhibitions.title,collaborations:PAGES.collaborations.title,about:['關於','About']};
-  const sw=document.getElementById('lang');
-  function chrome(){   // the parts outside #app: menu, switch, footer
-    document.documentElement.lang=t('zh-Hant-HK','en');
-    document.querySelectorAll('[data-nav]').forEach(a=>{a.textContent=pick(LABEL[a.dataset.nav]);});
-    document.querySelector('.bar nav').setAttribute('aria-label',t('主選單','Main'));
-    sw.textContent=t('EN','繁中'); sw.setAttribute('aria-label',t('Switch to English','轉用繁體中文')); sw.lang=t('en','zh-Hant-HK');
-    document.getElementById('own').textContent=t('© Demian Yuen，好木多磨工作室，香港','© Demian Yuen, Studio Homotomo, Hong Kong');
-  }
-  sw.addEventListener('click',()=>{const y=scrollY;lang=t('en','zh');save('homotomo-lang',lang);chrome();draw(location.hash.slice(1));window.scrollTo(0,y);});
-  chrome();
-  addEventListener('scroll',()=>{const h=location.hash.slice(1);if(isList(h)&&h===last)seen[h]=scrollY;},{passive:true});
-  document.querySelectorAll('.bar a').forEach(a=>a.addEventListener('click',()=>{delete seen[a.hash.slice(1)];}));
-  document.body.classList.toggle('on-cover',onCover(location.hash.slice(1)));   // set before the data arrives, so nothing jumps
-  fetch('works.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
-    .then(d=>{WORKS=d;route();addEventListener('hashchange',route);})
-    .catch(()=>{app.innerHTML='<p class="msg" role="alert">'+t('未能載入作品，請重新整理頁面。','Could not load the works. Please refresh the page.')+'</p>';});
-})();
-</script>
+<body class="on-cover">
+<header class="bar"><a class="brand" href="/">Demian Yuen</a>
+<nav aria-label="主選單"><a href="/furniture">家具</a><a href="/works">作品</a><a href="/exhibitions">展覽</a><a href="/collaborations">合作</a><a href="/about">關於</a><a id="lang" href="/en" lang="en" hreflang="en" aria-label="Switch to English">EN</a></nav></header>
+<main id="app"><h1 class="vh" tabindex="-1">Demian Yuen，好木多磨工作室</h1><div class="hero"><a class="cover" href="#works" aria-label="看全部作品"><picture><source media="(max-width:760px) and (max-aspect-ratio:3/4)" srcset="/img/cover-v2-phone-810.jpg 810w, /img/cover-v2-phone-1148.jpg 1148w" sizes="max(100vw, 75vh)" width="1148" height="1530"><img src="/img/cover-v2-1920.jpg" srcset="/img/cover-v2-1920.jpg 1920w, /img/cover-v2-2720.jpg 2720w" sizes="max(100vw, 178vh)" fetchpriority="high" alt="午後陽光下，一大一小兩隻胡桃木大象站在木雲上，放在小山形的椅子上" width="2720" height="1530"></picture></a><p class="say">希望透過創作，<br>為世界帶來一點溫暖。</p></div><section id="works" data-page="" tabindex="-1" aria-label="作品圖片"><div class="grid big"><div class="row"><a class="piece f2 s9" href="/works/lion-rock-bench"><img src="/img/lion-rock-bench-01.jpg" alt="" width="1440" height="956" loading="lazy"><i></i><div class="cap"><h2>每個人心中都有一座獅子山</h2><span>胡桃木 · 白橡木，2022</span></div></a></div><div class="row"><a class="piece f1 s4 tiny" href="/works/owls-on-the-moon"><img src="/img/owls-on-the-moon-01.jpg" alt="" width="1600" height="1070" loading="lazy"><i></i><div class="cap"><h2>月上有貓頭</h2><span>楓木 · 胡桃木，2024</span></div></a><a class="piece f7 s6 small right" href="/works/begonia-walnut-cabinet"><img src="/img/begonia-walnut-cabinet-01.jpg" alt="" width="1400" height="933" loading="lazy"><i></i><div class="cap"><h2>海棠花玻璃胡桃櫃子</h2><span>胡桃木 · 海棠花玻璃，2021</span></div></a></div><div class="row"><a class="piece f2 s9" href="/works/hill-chair-and-cat"><img src="/img/hill-chair-and-cat-01.jpg" alt="" width="1400" height="929" loading="lazy"><i></i><div class="cap"><h2>小山椅子與貓貓的座椅</h2><span>北美胡桃木 · 植鞣革，2021</span></div></a></div><div class="row"><a class="piece f1 s4" href="/works/walnut-cabinet"><img src="/img/walnut-cabinet-01.jpg" alt="" width="828" height="1034" loading="lazy"><i></i><div class="cap"><h2>胡桃櫃子</h2><span>胡桃木 · 壓花玻璃，2021</span></div></a><a class="piece f10 s3 small right tiny" href="/works/miss-mushroom"><img src="/img/miss-mushroom-01.jpg" alt="" width="1400" height="1400" loading="lazy"><i></i><div class="cap"><h2>蘑菇小姐</h2><span>橡木，2024</span></div></a></div><div class="row"><a class="piece f2 s9" href="/works/iced-lemon-tea"><img src="/img/iced-lemon-tea-01.jpg" alt="" width="1440" height="810" loading="lazy"><i></i><div class="cap"><h2>凍檸茶式的家具</h2><span>胡桃木 · 白橡木，2023</span></div></a></div><div class="row"><a class="piece f1 s5 tiny" href="/works/waiting"><img src="/img/waiting-01.jpg" alt="" width="695" height="417" loading="lazy"><i></i><div class="cap"><h2>等待</h2><span>柚木，2023</span></div></a><a class="piece f8 s5 small right" href="/works/hill-chair-mixed-woods"><img src="/img/hill-chair-mixed-woods-01.jpg" alt="" width="826" height="826" loading="lazy"><i></i><div class="cap"><h2>小山椅子・拼木</h2><span>拼木，2020</span></div></a></div><div class="row"><a class="piece f2 s9" href="/works/maple-bench-and-stool"><img src="/img/maple-bench-and-stool-01.jpg" alt="" width="1440" height="810" loading="lazy"><i></i><div class="cap"><h2>楓木椅子和小椅子</h2><span>楓木 · 櫸木，2023</span></div></a></div><div class="row"><a class="piece f4 s6" href="/works/skateboard-stool"><img src="/img/skateboard-stool-01.jpg" alt="" width="1080" height="1080" loading="lazy"><i></i><div class="cap"><h2>滑板椅子四號</h2><span>椴木 · 櫸木，2020</span></div></a></div></div><h2 class="sec more">更多作品</h2><div class="tools">
+      <div></div>
+      <div role="group" aria-label="顯示方式"><button type="button" data-view="photos" aria-pressed="true">圖片</button><button type="button" data-view="list" aria-pressed="false">列表</button></div></div>
+      <div class="grid"><div class="row"><a class="piece f1 s6" href="/works/lambarene"><img src="/img/lambarene-01.jpg" alt="" width="1400" height="929" loading="lazy"><i></i><div class="cap"><h2>藍巴勒</h2><span>胡桃木 · 壓花玻璃，2022</span></div></a><a class="piece f9 s4 small right" href="/works/lambarene-red-oak"><img src="/img/lambarene-red-oak-01.jpg" alt="" width="1400" height="929" loading="lazy"><i></i><div class="cap"><h2>藍巴勒・紅橡木</h2><span>紅橡木 · 玻璃，2023</span></div></a></div><div class="row"><a class="piece f1 s3 small" href="/works/hill-chair"><img src="/img/hill-chair-01.jpg" alt="" width="1365" height="1365" loading="lazy"><i></i><div class="cap"><h2>小山椅子</h2><span>北美胡桃木，2021</span></div></a><a class="piece f5 s4" href="/works/hill-vinyl-cabinet"><img src="/img/hill-vinyl-cabinet-01.jpg" alt="" width="1400" height="929" loading="lazy"><i></i><div class="cap"><h2>小山黑膠唱片櫃</h2><span>胡桃木 · 黃銅 · 櫸木，2021</span></div></a><a class="piece f11 s2 small right tiny" href="/works/moon-rabbits"><img src="/img/moon-rabbits-01.jpg" alt="" width="1600" height="1064" loading="lazy"><i></i><div class="cap"><h2>月兔</h2><span>楓木 · 橡木 · 黃銅，2024</span></div></a></div><div class="row"><a class="piece f1 s4 small tiny" href="/works/love-marks"><img src="/img/love-marks-01.jpg" alt="" width="1400" height="931" loading="lazy"><i></i><div class="cap"><h2>以小木頭作來生相認的記號</h2><span>楓木，2024</span></div></a><a class="piece f10 s3 tiny" href="/works/whale-ferry"><img src="/img/whale-ferry-01.jpg" alt="" width="1120" height="1400" loading="lazy"><i></i><div class="cap"><h2>小鯨坐大飛</h2><span>胡桃木 · 白橡木，2023</span></div></a></div><div class="row"><a class="piece f4 s5 tiny" href="/works/little-elephant"><img src="/img/little-elephant-01.jpg" alt="" width="1400" height="788" loading="lazy"><i></i><div class="cap"><h2>象仔</h2><span>木，2023</span></div></a></div><div class="row"><a class="piece f1 s5 tiny" href="/works/teletubbies"><img src="/img/teletubbies-01.jpg" alt="" width="1600" height="901" loading="lazy"><i></i><div class="cap"><h2>天線得得B</h2><span>木 · 顏料，2023</span></div></a><a class="piece f10 s3 small right tiny" href="/works/godzilla"><img src="/img/godzilla-main.jpg" alt="" width="1440" height="1242" loading="lazy"><i></i><div class="cap"><h2>哥斯拉仔</h2><span>木 · 顏料，2023</span></div></a></div><div class="row"><a class="piece f1 s2 small tiny" href="/works/in-the-same-boat"><img src="/img/in-the-same-boat-01.jpg" alt="" width="1440" height="1080" loading="lazy"><i></i><div class="cap"><h2>同舟共濟</h2><span>回收原木 · 多種木材，2023</span></div></a><a class="piece f4 s4" href="/works/duomo-hug-chair"><img src="/img/duomo-hug-chair-01.jpg" alt="" width="1400" height="971" loading="lazy"><i></i><div class="cap"><h2>多磨抱抱椅</h2><span>橡木 · 胡桃木，2022</span></div></a><a class="piece f10 s3 small right" href="/works/miami"><img src="/img/miami-01.jpg" alt="" width="1400" height="930" loading="lazy"><i></i><div class="cap"><h2>邁阿美</h2><span>櫸木 · 楓木 · 胡桃木 · 沙比利 · 橡木，2022</span></div></a></div><div class="row"><a class="piece f1 s4 small" href="/works/red-line"><img src="/img/red-line-01.jpg" alt="" width="1400" height="849" loading="lazy"><i></i><div class="cap"><h2>細細的紅線</h2><span>楓木 · 橡木 · 櫻桃木 · 紅檀，2022</span></div></a><a class="piece f7 s6" href="/works/high-chair"><img src="/img/high-chair-01.jpg" alt="" width="1400" height="1400" loading="lazy"><i></i><div class="cap"><h2>高椅子</h2><span>胡桃木 · 白橡木 · 楓木 · 紅檀，2022</span></div></a></div><div class="row"><a class="piece f4 s5 tiny" href="/works/sky-castle-guardian"><img src="/img/sky-castle-guardian-04.jpg" alt="" width="1440" height="854" loading="lazy"><i></i><div class="cap"><h2>天空之城的守護者</h2><span>桉木 · 紅橡木，2022–2023</span></div></a></div><div class="row"><a class="piece f1 s4 tiny" href="/works/totoro"><img src="/img/totoro-01.jpg" alt="" width="1440" height="956" loading="lazy"><i></i><div class="cap"><h2>龍貓</h2><span>白橡木及其他木材 · 顏料，2021–2022</span></div></a><a class="piece f9 s4 small right tiny" href="/works/whale-on-cloud"><img src="/img/whale-on-cloud-01.jpg" alt="" width="1400" height="891" loading="lazy"><i></i><div class="cap"><h2>雲上的小鯨</h2><span>楓木 · 白橡木，2022</span></div></a></div><div class="row"><a class="piece f1 s2 small tiny" href="/works/anthropocene-rabbits"><img src="/img/anthropocene-rabbits-01.jpg" alt="" width="1400" height="1050" loading="lazy"><i></i><div class="cap"><h2>人類紀的兔子們</h2><span>木，2022</span></div></a><a class="piece f4 s5" href="/works/beacon-cabinet"><img src="/img/beacon-cabinet-01.jpg" alt="" width="1400" height="1135" loading="lazy"><i></i><div class="cap"><h2>烽煙四起</h2><span>楓木 · 胡桃木 · 白橡木 · 水紋玻璃，2022</span></div></a><a class="piece f11 s2 small right tiny" href="/works/boy-on-mushroom-cloud"><img src="/img/boy-on-mushroom-cloud-01.jpg" alt="" width="1400" height="929" loading="lazy"><i></i><div class="cap"><h2>蘑菇雲上的小孩</h2><span>櫸木，2021</span></div></a></div><div class="row"><a class="piece f1 s4 small" href="/works/mountain-gate-table"><img src="/img/mountain-gate-table-01.jpg" alt="" width="1400" height="929" loading="lazy"><i></i><div class="cap"><h2>山門桌子</h2><span>白橡木，2021</span></div></a><a class="piece f7 s6" href="/works/round-tables"><img src="/img/round-tables-01.jpg" alt="" width="1400" height="930" loading="lazy"><i></i><div class="cap"><h2>胡桃白橡桌子一家</h2><span>胡桃木 · 白橡木，2021</span></div></a></div><div class="row"><a class="piece f5 s4" href="/works/baby-cot"><img src="/img/baby-cot-01.jpg" alt="" width="1120" height="1400" loading="lazy"><i></i><div class="cap"><h2>媽媽給寶寶的換片床</h2><span>胡桃木，2021</span></div></a></div><div class="row"><a class="piece f1 s8" href="/works/vinyl-cabinet"><img src="/img/vinyl-cabinet-01.jpg" alt="" width="1400" height="931" loading="lazy"><i></i><div class="cap"><h2>趟門黑膠唱片櫃</h2><span>胡桃木，2021</span></div></a><a class="piece f11 s2 small right tiny" href="/works/hill-vases"><img src="/img/hill-vases-01.jpg" alt="" width="1119" height="1400" loading="lazy"><i></i><div class="cap"><h2>花器・小山系列</h2><span>花梨 · 胡桃木 · 紅檀，2021</span></div></a></div><div class="row"><a class="piece f1 s3 small" href="/works/hug-armchair"><img src="/img/hug-armchair-01.jpg" alt="" width="1400" height="929" loading="lazy"><i></i><div class="cap"><h2>抱抱扶手椅</h2><span>楓木 · 胡桃木，2021</span></div></a><a class="piece f5 s4" href="/works/golden-bun"><img src="/img/golden-bun-01.jpg" alt="" width="1400" height="848" loading="lazy"><i></i><div class="cap"><h2>黃金小饅頭</h2><span>楓木 · 櫻桃木 · 海棠花玻璃，2021</span></div></a><a class="piece f10 s3 small right" href="/works/cat-tub"><img src="/img/cat-tub-01.jpg" alt="" width="1080" height="643" loading="lazy"><i></i><div class="cap"><h2>貓貓浴盆</h2><span>拼木，2020</span></div></a></div><div class="row"><a class="piece f1 s4 small" href="/works/elephants-on-cloud"><img src="/img/elephants-on-cloud-01.jpg" alt="" width="1080" height="608" loading="lazy"><i></i><div class="cap"><h2>在雲上的小象與大象</h2><span>胡桃木，2020</span></div></a><a class="piece f7 s6" href="/works/free-pricing"><img src="/img/free-pricing-06.jpg" alt="" width="1600" height="1200" loading="lazy"><i></i><div class="cap"><h2>自由定價計劃</h2><span>椴木 · 櫸木 · 松木等，2019–2020</span></div></a></div><div class="row"><a class="piece f5 s4" href="/works/first-chair"><img src="/img/first-chair-01.jpg" alt="" width="1080" height="1350" loading="lazy"><i></i><div class="cap"><h2>第一張靠背椅子</h2><span>木，2020</span></div></a></div><div class="row"><a class="piece f4 s5 tiny" href="/works/anthropocene-prelude"><img src="/img/anthropocene-prelude-01.jpg" alt="" width="1600" height="900" loading="lazy"><i></i><div class="cap"><h2>人類紀的序曲</h2><span>棄置直立式鋼琴 · 顏料，2019</span></div></a></div></div></section></main>
+<div class="lead-in"><p>好木多磨是香港的木雕和木工工作室，手造木雕、家具和<a href="/gifts">木製禮物</a>。想多了解，可以看<a href="/studio">工作室常見問題</a>。</p></div>
+<footer class="foot"><span>© Demian Yuen，好木多磨工作室，香港</span><a href="https://www.instagram.com/studio_homotomo/" target="_blank" rel="noopener">Instagram</a></footer>
 </body>
 </html>
