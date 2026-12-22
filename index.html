@@ -1,351 +1,369 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant-HK">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Demian Yuen</title>
-<meta name="description" content="Demian Yuen, artist based in Hong Kong. Furniture, sculpture and generative media art; founder of Studio Homotomo.">
+<meta name="claude:search" content="Portfolio website of wooden furniture and small carvings by Demian Yuen of Studio Homotomo. Visitors browse furniture, artworks, exhibitions and collaborations as photos or as a list, open a work for its story and photos, and read about the maker. The home page opens on one cover photo of two wooden elephants. Pages open in Traditional Chinese with a switch to English. White pages, serif titles, photos standing on thin floor lines.">
+<meta name="description" content="Demian Yuen，香港藝術家，好木多磨工作室創辦人。家具與雕塑。Furniture and sculpture from Hong Kong.">
+<link rel="preload" href="fonts/hand.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Inter:wght@300;400;500&family=Noto+Sans+TC:wght@300;400&family=Noto+Serif+TC:wght@400&display=swap">
 <style>
-/* Layout: thin top bar, a two-column wall of large photo tiles with captions laid on the wood,
-   and work pages that read top to bottom: date, one sentence, the piece, its story, more photos, prev/next. */
-:root{
-  --paper:#e8e6e1;      /* rooftop concrete, where most pieces were photographed */
-  --surface:#f3f1ed;
-  --ink:#201d1a;
-  --muted:#6a645c;
-  --line:#cdc8bf;
-  --red:#a3342b;        /* padauk: the thin red line */
-  --shade:rgba(20,16,12,.62);
-  --font-display:"EB Garamond","Noto Serif TC",Georgia,"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
-  --font-body:"Inter","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
-  --font-meta:"Inter","Noto Sans TC",system-ui,sans-serif;
-  --gap:6px;
-  --col:40rem;
-  --wide:72rem;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#161412;--surface:#1f1c19;--ink:#ece6dd;--muted:#a59c90;--line:#36312b;--red:#d4604f;--shade:rgba(0,0,0,.66);color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#161412;--surface:#1f1c19;--ink:#ece6dd;--muted:#a59c90;--line:#36312b;--red:#d4604f;--shade:rgba(0,0,0,.66);color-scheme:dark}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+/* Every piece stands on a floor line. Photos in a row share one floor; captions sit under it.
+   White on purpose in both light and dark viewers, so the wood is the only warm colour. */
+:root{color-scheme:light;--ink:#1c1916;--soft:#6b655e;--floor:#c9c4bd;--red:#a3342b;
+  --serif:"EB Garamond","Noto Serif TC",Georgia,serif;--sans:"Inter","Noto Sans TC",system-ui,sans-serif;
+  --gut:max(clamp(18px,4vw,64px),env(safe-area-inset-left,0px))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--line);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.bar-in{max-width:var(--wide);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.25rem}
-.brand{display:flex;align-items:baseline;gap:.6rem;text-decoration:none}
-.brand b{font-family:var(--font-body);font-size:1.05rem;font-weight:500;letter-spacing:.01em}
-.nav{display:flex;gap:1.25rem;font-size:.92rem}
-.nav a{text-decoration:none;color:var(--muted)}
-.nav a[aria-current="page"],.nav a:hover{color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 2rem;padding:clamp(18px,2.4vw,34px) var(--gut) 0}
+@font-face{font-family:"Homotomo Hand";src:url(fonts/hand.woff2) format("woff2");font-display:swap}
+:root{--name:clamp(2.2rem,1.5rem + 2.4vw,3.9rem)}
+.brand{font:400 var(--name)/1 "Homotomo Hand",var(--serif);letter-spacing:.01em;white-space:nowrap}
+.bar nav{display:flex;flex-wrap:wrap;gap:0 1.6rem}
+.bar nav a,.tools button{display:inline-block;padding:.7rem 0;color:var(--soft)}
+.bar nav a:hover,.tools button:hover,.bar nav [aria-current],.tools [aria-pressed=true]{color:var(--ink)}
+.bar nav [aria-current],.tools [aria-pressed=true]{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:.4em}
+main{padding:0 var(--gut);min-height:100vh}
 
-main,.foot{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:var(--wide);margin:0 auto}
+.sec{margin:clamp(40px,5vw,80px) 0 0;font:500 clamp(1.3rem,1.1rem + .6vw,1.7rem)/1.4 var(--serif)}.sec.more{margin-top:clamp(96px,12vw,190px)}
+.tools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 3rem;margin-top:clamp(10px,2vw,28px);font-size:.9rem}
+.tools div{display:flex;flex-wrap:wrap;gap:0 1.3rem}
 
-/* home */
-.intro{padding-block:3.5rem 2rem;max-width:var(--wide);margin:0 auto}
-.intro p{font-family:var(--font-display);font-size:clamp(1.35rem,1rem + 1.6vw,2.1rem);line-height:1.55;max-width:30em;margin:0;text-wrap:balance}
-.intro p b{font-weight:700}
-.redline{display:block;width:3.5rem;height:2px;background:var(--red);margin:1.4rem 0 0}
-.filters{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;padding-block:1.25rem 1rem;max-width:var(--wide);margin:0 auto;font-size:.92rem}
-.filters button{appearance:none;background:none;border:0;padding:.2rem 0;font:inherit;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent}
-.filters button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--red)}
-.filters small{font-family:var(--font-meta);font-size:.7rem;margin-left:.25rem}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);max-width:var(--wide);margin:0 auto}
-.tile{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border-radius:3px;background:var(--surface);text-decoration:none;color:#f7f2ea}
-.tile img,.tile video{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.tile .moving{position:absolute;top:.8rem;right:.9rem;z-index:1;font-family:var(--font-meta);font-size:.65rem;letter-spacing:.08em;background:var(--shade);padding:.1rem .45rem;border-radius:2px}
-.hero video{width:100%;max-height:82vh;display:block;background:var(--surface)}
-.tile::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(to top,var(--shade),transparent)}
-.tile .cap{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:1.6rem 2rem}
-.tile h2{font-family:var(--font-display);font-weight:500;font-size:clamp(1.6rem,1.1rem + 1.9vw,2.8rem);line-height:1.15;letter-spacing:0;margin:0;text-wrap:balance}
-.tile .m{font-family:var(--font-display);font-style:italic;font-size:1.05rem;margin-top:.35rem;opacity:.92}
-.tile:hover img,.tile:hover video{transform:scale(1.035)}
-@media (max-width:640px){.grid{grid-template-columns:1fr}.tile{aspect-ratio:5/4}}
+/* cover: one photo fills the first screen and runs up behind the bar; the works begin below it */
+.on-cover .bar{position:absolute;inset:0 0 auto;z-index:2}
+.on-cover .bar nav a{color:var(--ink)}
+.hero{position:relative;margin:0 calc(var(--gut)*-1)}
+.cover{display:block;position:relative;height:100vh;height:100svh;min-height:380px}
+.cover:focus-visible{outline:3px solid var(--ink);outline-offset:-8px}
+.cover:focus-visible::after{content:"";position:absolute;inset:0;border:5px solid #fff;pointer-events:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+[tabindex="-1"]:focus{outline:none}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+#works{padding-top:1px}
+/* rows of works */
+.row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1px auto;column-gap:clamp(16px,2.4vw,40px);margin-top:clamp(56px,8vw,128px)}
+.row:first-of-type{margin-top:clamp(20px,3vw,44px)}
+.row::before{content:"";grid-row:2;grid-column:1/-1;background:var(--floor)}
+.piece{display:grid;grid-row:1/4;grid-template-rows:subgrid}
+.piece img{grid-row:1;align-self:end;width:100%}
+.piece i{grid-row:2;height:3px;margin-top:-1px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.piece:hover i,.piece:focus-visible i{transform:none}
+.cap{grid-row:3;padding-top:.8rem}
+.cap h2{display:block;margin:0;font:500 clamp(1.2rem,1.05rem + .5vw,1.5rem)/1.2 var(--serif);text-wrap:balance}
+.cap span{display:block;margin-top:.25rem;font-size:.86rem;color:var(--soft)}
+/* column spans; the script picks one per photo from its proportions */
+.s2{grid-column-end:span 2}.s3{grid-column-end:span 3}.s4{grid-column-end:span 4}.s5{grid-column-end:span 5}.s6{grid-column-end:span 6}.s7{grid-column-end:span 7}.s8{grid-column-end:span 8}.s9{grid-column-end:span 9}
+.f1{grid-column-start:1}.f2{grid-column-start:2}.f3{grid-column-start:3}.f4{grid-column-start:4}.f5{grid-column-start:5}.f6{grid-column-start:6}.f7{grid-column-start:7}.f8{grid-column-start:8}.f9{grid-column-start:9}.f10{grid-column-start:10}.f11{grid-column-start:11}
+.page{margin-top:clamp(20px,3vw,44px)}
+.page h1{font-size:clamp(2rem,1.5rem + 1.6vw,3rem)}
+.page p{max-width:38rem;margin:.7rem 0 0}
+.shows{list-style:none;margin:clamp(28px,4vw,56px) 0 0;padding:0}
+.shows li{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:0 1.5rem;padding:.9rem 0;border-top:1px solid var(--floor)}
+.shows h2{display:block;margin:0;font:500 1.35rem/1.25 var(--serif)}
+.shows span{color:var(--soft);font-size:.9rem}
 
-/* work page */
-.work{max-width:var(--wide);margin:0 auto;padding-block:2.5rem 1rem}
-.date{font-size:.72rem;color:var(--muted)}
-.headline{font-family:var(--font-display);font-weight:400;font-size:clamp(1.45rem,1.1rem + 1vw,2rem);line-height:1.45;margin:.4rem 0 2rem;max-width:38em;text-wrap:balance}
-.headline b{font-weight:600}
-.hero{border-radius:3px;overflow:hidden;background:var(--surface)}
-.hero img{width:100%;max-height:82vh;object-fit:contain;background:var(--surface)}
-.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;border-block:1px solid var(--line);margin:2rem 0;padding-block:.9rem;max-width:var(--col)}
-.meta dt{font-family:var(--font-meta);font-size:.7rem;color:var(--muted);letter-spacing:.08em}
-.meta dd{margin:0;font-size:.92rem}
-.story{max-width:var(--col)}
-.story p{margin:0 0 1.2rem;font-size:.9rem;line-height:1.85}
-.story .src{font-family:var(--font-meta);font-size:.72rem;color:var(--muted)}
-.draft{border:1px dashed var(--red);color:var(--muted);font-size:.85rem;line-height:1.6;padding:.7rem .9rem;border-radius:3px;max-width:var(--col);margin:0 0 2rem}
-.draft b{color:var(--red);font-weight:500}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:2.5rem}
-.gallery figure{margin:0;background:var(--surface);border-radius:3px;overflow:hidden}
-.gallery figure.full{grid-column:1/-1}
-.gallery img{width:100%;height:100%;object-fit:cover}
-.gallery figure.full img{max-height:82vh;object-fit:contain}
-@media (max-width:640px){.gallery{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}}
-.pn{display:grid;grid-template-columns:1fr 1fr;gap:1rem;border-top:1px solid var(--line);margin-top:3.5rem;padding-block:1.4rem}
-.pn a{text-decoration:none;display:flex;flex-direction:column;gap:.1rem}
-.pn a.next{text-align:right}
-.pn small{font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.pn span{font-family:var(--font-display);font-size:1.5rem;font-weight:400}
-.pn a:hover span{color:var(--red)}
+/* list */
+.list{list-style:none;margin:clamp(20px,3vw,44px) 0 0;padding:0;border-top:1px solid var(--floor)}
+.list a{display:grid;grid-template-columns:84px minmax(0,1.4fr) minmax(0,1fr) 6.5rem;gap:0 1.5rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--floor)}
+.list a:hover{border-bottom-color:var(--red)}
+.list img{width:84px;height:63px;object-fit:cover}
+.list h2{margin:0;font:500 1.35rem/1.2 var(--serif)}
+.list span{font-size:.86rem;color:var(--soft)}
+.list .y{text-align:right}
+
+/* one work */
+.work{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,88px);margin-top:clamp(28px,4vw,64px);align-items:start}
+.text{position:sticky;top:2rem}
+h1{font:500 clamp(2.1rem,1.5rem + 2vw,3.3rem)/1.05 var(--serif);letter-spacing:-.01em;margin:0;text-wrap:balance}
+
+.text dl{margin:0 0 1.6rem;font-size:.9rem}
+.text dl div{display:grid;grid-template-columns:5rem 1fr;padding:.45rem 0;border-top:1px solid var(--floor)}
+dt{color:var(--soft)}dd{margin:0}
+.text p{margin:0 0 .5rem}
+.text .lead,.body .lead{font:400 1.3rem/1.4 var(--serif);margin:1.1rem 0 1.6rem}
+.text .src{color:var(--soft);font-size:.86rem;margin-bottom:1.3rem}
+.src a,.body a,.by a{text-decoration:underline;text-decoration-color:var(--floor);text-underline-offset:.25em}
+.src a:hover,.body a:hover,.by a:hover{text-decoration-color:var(--red)}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,60px) clamp(12px,1.6vw,26px)}
+.shots figure{margin:0;align-self:end;border-bottom:1px solid var(--floor)}
+.shots .full{grid-column:1/-1}
+.shots img{width:100%}
+.shots figure:has(figcaption){border:0}.shots figure:has(figcaption) img{border-bottom:1px solid var(--floor)}
+.shots figcaption{padding-top:.5rem;font-size:.86rem;line-height:1.5;color:var(--soft);min-height:2.1rem}
+.ask{display:inline-block;margin-top:1.4rem;padding:.7rem 0;border-bottom:2px solid var(--red)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:clamp(56px,8vw,120px)}
+.pn a{border-top:1px solid var(--floor);padding-top:.8rem}
+.pn a:hover{border-top-color:var(--red)}
+.pn a+a{text-align:right}
+.pn small{display:block;font-size:.86rem;color:var(--soft)}
+.pn span{font:500 1.4rem/1.2 var(--serif)}
 
 /* about */
-.about{max-width:var(--wide);margin:0 auto;padding-block:3.5rem 2rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:3rem;align-items:start}
-.about blockquote{margin:0;font-family:var(--font-display);font-size:clamp(1.5rem,1rem + 2vw,2.4rem);line-height:1.5;text-wrap:balance}
-.about blockquote cite{display:block;font-family:var(--font-meta);font-style:normal;font-size:.75rem;color:var(--muted);margin-top:1rem}
-.about .body p{margin:0 0 1.2rem;max-width:var(--col)}
-.about h1{font-family:var(--font-display);font-weight:500;font-size:clamp(1.8rem,1.2rem + 2.4vw,3rem);line-height:1.15;margin:0;letter-spacing:-.01em}
-.about .role{font-family:var(--font-meta);font-size:.8rem;color:var(--muted);margin:.8rem 0 0;letter-spacing:.03em}
-.about .lede{font-size:1.15rem;line-height:1.7}
-.about figure{margin:0 0 1.5rem;border-radius:3px;overflow:hidden}
-.about-hero{max-width:var(--wide);margin:2.5rem auto 0;position:relative;border-radius:3px;overflow:hidden;background:#efede8}
-.about-hero img{display:block;width:100%;height:auto;aspect-ratio:1080/608;object-fit:cover}
-.about-hero figcaption{position:absolute;left:5%;top:9%;max-width:42%;color:#2a2622}
-.about-hero blockquote{margin:0;font-family:var(--font-display);font-size:clamp(1.25rem,.6rem + 2.1vw,2.35rem);line-height:1.3;text-wrap:balance}
-.about-hero cite{display:block;font-family:var(--font-meta);font-style:normal;font-size:.75rem;letter-spacing:.06em;color:#6d6862;margin-top:1rem}
-@media (max-width:760px){.about-hero figcaption{position:static;max-width:none;padding:1.4rem 1.25rem 1.6rem;background:var(--paper)}}
-.notes{max-width:var(--wide);margin:1rem auto 0;border-top:1px solid var(--line);padding-top:2.5rem}
-.notes h2{font-family:var(--font-display);font-weight:500;font-size:clamp(1.5rem,1.1rem + 1.4vw,2.2rem);margin:0 0 .4rem}
-.notes .sub{font-family:var(--font-meta);font-size:.78rem;color:var(--muted);margin:0 0 2.2rem}
-.notes ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem 3.5rem}
-.notes li p{font-family:var(--font-display);font-size:clamp(1.1rem,1rem + .4vw,1.32rem);line-height:1.55;margin:0}
-.notes li .by{display:block;margin-top:.7rem;font-family:var(--font-meta);font-size:.75rem;color:var(--muted)}
-.notes li .by a{color:inherit}
-@media (max-width:760px){.notes ol{grid-template-columns:1fr;gap:2rem}}
+.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,88px);margin-top:clamp(20px,3vw,44px);align-items:end}
+.about figure{margin:0;border-bottom:1px solid var(--floor)}
+.about img{width:100%}
+.body p{margin:0 0 1rem;max-width:36rem}
+.quote{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,88px);align-items:end;margin-top:clamp(64px,9vw,140px)}
+.quote p{margin:0;font:500 clamp(1.7rem,1.2rem + 1.9vw,2.9rem)/1.12 var(--serif);text-wrap:balance}
+.quote img{width:100%;border-bottom:1px solid var(--floor)}
+.notes{margin-top:clamp(64px,9vw,140px)}
+.notes h2{font:500 clamp(1.6rem,1.3rem + 1vw,2.2rem)/1.1 var(--serif);margin:0}
+.notes>p{color:var(--soft);margin:.4rem 0 1.6rem;font-size:.9rem}
+.notes ol{list-style:none;margin:0;padding:0;columns:2;column-gap:clamp(28px,5vw,88px)}
+.notes li{break-inside:avoid;border-top:1px solid var(--floor);padding:1rem 0 1.8rem}
+.notes li p{margin:0 0 .6rem;font:400 1.25rem/1.42 var(--serif)}
+.by{font-size:.86rem;color:var(--soft)}
 
-.contact{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1.2rem;font-size:.92rem;border-top:1px solid var(--line);padding-top:1rem;margin-top:1.5rem}
-.contact dt{font-family:var(--font-meta);font-size:.72rem;color:var(--muted);padding-top:.2rem}
-.contact dd{margin:0}
-@media (max-width:760px){.about{grid-template-columns:1fr;gap:2rem}}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 2rem;margin-top:clamp(64px,9vw,140px);padding:1.2rem var(--gut) 2.4rem;font-size:.86rem;color:var(--soft)}
+.msg{padding:5rem 0;color:var(--soft)}
 
-.foot .wrap{border-top:1px solid var(--line);padding-block:1.5rem 2.5rem;margin-top:3rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;font-family:var(--font-meta);font-size:.72rem;color:var(--muted)}
+/* Chinese pages: Japanese-style setting. Light Ming type, small sizes, wide tracking, tall lines;
+   vertical text only on the cover and for the name of a work. English pages keep their own setting. */
+:lang(zh){--soft:#575047}
+:lang(zh) body{font-size:14px;font-weight:300;line-height:2.1;letter-spacing:.08em}
+:lang(zh) .foot{letter-spacing:0}:lang(zh) .foot{letter-spacing:.06em}
+:lang(zh) .bar nav a{letter-spacing:.14em}
+:lang(zh) h1,:lang(zh) .sec,:lang(zh) .cap h2,:lang(zh) .list h2,:lang(zh) .shows h2,:lang(zh) .pn span,:lang(zh) .notes h2,:lang(zh) .quote p{font-weight:400;letter-spacing:.14em;line-height:1.7}
+:lang(zh) .page h1{font-size:clamp(1.5rem,1.3rem + .7vw,1.9rem)}
+:lang(zh) .page p{line-height:2.2;margin-top:.9rem}
+:lang(zh) .cap{padding-top:1rem}
+:lang(zh) .cap h2{font-size:1.08rem}:lang(zh) .cap span{font-size:.8rem;margin-top:.1rem}
+:lang(zh) .list h2,:lang(zh) .shows h2,:lang(zh) .pn span{font-size:1.1rem}
+:lang(zh) .lead{font-weight:400;font-size:1.06rem;line-height:2.15;letter-spacing:.1em;margin-top:0}
+:lang(zh) .text dl{font-size:.86rem}:lang(zh) .text .src{font-size:.8rem}
+:lang(zh) .text p{line-height:2.2}
+:lang(zh) .text{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,2.4vw,38px);align-items:start}
+:lang(zh) .text h1{writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;font-size:clamp(1.6rem,1.35rem + .8vw,2.05rem);line-height:1.2;letter-spacing:.22em}
+:lang(zh) .body h1{letter-spacing:0;font-weight:500;line-height:1.2;margin-bottom:1.2rem}
+:lang(zh) .quote p{word-break:keep-all;overflow-wrap:anywhere;font-size:clamp(1.3rem,1.05rem + 1vw,1.8rem);line-height:2.1}
+:lang(zh) .notes h2{font-size:1.5rem}
+:lang(zh) .notes li p{font-weight:400;font-size:1.02rem;line-height:2.15;letter-spacing:.08em}
+/* the line starts under the gap between "Demian" and "Yuen", measured in the name's own size */
+.say{position:absolute;margin:0;pointer-events:none;top:clamp(104px,15vh,170px);left:calc(var(--gut) + 2.13*var(--name));white-space:nowrap;font:400 clamp(2.1rem,1.3rem + 2.3vw,3.7rem)/1.45 "Homotomo Hand",var(--serif);letter-spacing:.06em;color:var(--ink)}
+:lang(en) .say{font-size:clamp(1.9rem,1.2rem + 2.1vw,3.4rem);letter-spacing:.01em}
+@media(max-width:760px) and (orientation:portrait){.say,:lang(en) .say{top:112px;font-size:min(calc((100vw - 110px)/9),2.7rem);letter-spacing:.02em}:lang(en) .say{letter-spacing:0}}
+/* the English menu takes two lines on phones */
+@media(max-width:480px) and (orientation:portrait){:lang(en) .say{top:130px;line-height:1.2}}
+@media(max-height:480px){.say,:lang(en) .say{top:70px;font-size:1.6rem}}
+#lang{padding:.7rem 0;color:var(--soft)}#lang:hover{color:var(--ink)}
+.on-cover #lang{color:var(--ink)}
 
-/* project decks (digital works) */
-html.deck-open,html.deck-open body{overflow:hidden}
-.deck{position:fixed;inset:0;z-index:50;background:#0d0f12;color:#f4f1ec;font-family:var(--font-body);outline:none}
-.deck-gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s ease}
-.deck.live .deck-gl{opacity:1}
-.deck-boring{position:absolute;inset:0;background:#d9d9d9;display:grid;place-items:center;transition:opacity 1s ease,transform 1.1s cubic-bezier(.6,0,.3,1);z-index:2;cursor:pointer}
-.deck-boring.gone{opacity:0;transform:scale(1.08) rotate(-1.5deg);pointer-events:none}
-.deck-boring-slide{background:#fff;width:min(86vw,960px);aspect-ratio:16/9;box-shadow:0 2px 8px rgba(0,0,0,.18);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.2rem;color:#222;font-family:Calibri,Carlito,Arial,sans-serif;position:relative}
-.deck-boring .bt{font-size:clamp(1.6rem,4vw,3.2rem)}
-.deck-boring .bs{font-size:clamp(.9rem,1.6vw,1.3rem);color:#888;border:1px dashed #aaa;padding:.4rem 1.6rem}
-.deck-boring .bnote{position:absolute;right:1rem;bottom:.7rem;font-size:.75rem;color:#999}
-.deck-typer{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);font-family:var(--font-body);font-size:clamp(1rem,2vw,1.4rem);color:#111;min-height:1.6em;white-space:nowrap}
-.deck-typer:not(:empty)::after{content:"";display:inline-block;width:2px;height:1.1em;background:#111;margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.deck-ui{position:absolute;inset:0;pointer-events:none;padding:max(1.2rem,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(1rem,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);grid-template-rows:1fr auto;gap:1rem 2rem;opacity:0;transition:opacity .8s .5s}
-.deck.live .deck-ui{opacity:1}
-.deck-ui::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(8,9,11,.82),rgba(8,9,11,.35) 45%,transparent 70%),linear-gradient(to right,rgba(8,9,11,.45),transparent 55%)}
-.deck-links[hidden],.deck-img[hidden]{display:none!important}
-.deck-text{align-self:end;max-width:34rem;text-shadow:0 1px 18px rgba(0,0,0,.55)}
-.deck-text .dk{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--deck-accent)}
-.deck-text h2{font-weight:400;font-size:clamp(1.7rem,1rem + 2.8vw,3.4rem);line-height:1.1;letter-spacing:-.015em;margin:.5rem 0 .9rem;text-wrap:balance}
-.deck-text p{font-size:clamp(.95rem,.85rem + .3vw,1.1rem);line-height:1.6;margin:0;max-width:30rem;color:rgba(244,241,236,.9)}
-.deck-text.in>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-.deck-text.in h2{animation-delay:.08s}.deck-text.in p{animation-delay:.16s}
-@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-.deck-img{align-self:center;justify-self:end;margin:0;max-width:min(36rem,100%);background:rgba(10,10,10,.35);padding:.5rem;border-radius:4px;backdrop-filter:blur(6px)}
-.deck-img img{width:100%;max-height:56vh;object-fit:contain;border-radius:2px}
-.deck-img figcaption{font-size:.72rem;color:rgba(244,241,236,.75);padding:.4rem .1rem 0}
-.deck-img.in{animation:float-in 1s cubic-bezier(.2,.7,.2,1) both}
-@keyframes float-in{from{opacity:0;transform:perspective(900px) rotateY(-14deg) translateX(30px)}to{opacity:1;transform:none}}
-.deck-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.6rem;pointer-events:auto}
-.deck-links a{color:#111;background:var(--deck-accent);text-decoration:none;padding:.5rem .9rem;border-radius:3px;font-size:.9rem}
-.deck-bar{grid-column:1/-1;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;pointer-events:auto;font-size:.8rem}
-.deck-bar button{appearance:none;font:inherit;color:#f4f1ec;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);border-radius:3px;padding:.3rem .65rem;cursor:pointer;backdrop-filter:blur(6px)}
-.deck-bar button[aria-pressed="true"]{background:var(--deck-accent);color:#111;border-color:transparent}
-.deck-dots{display:flex;gap:.35rem}
-.deck-dots button{width:.6rem;height:.6rem;padding:0;border-radius:50%}
-.deck-dots button[aria-current="true"]{background:var(--deck-accent);border-color:transparent}
-.deck-sp{flex:1}
-@media (max-width:760px){.deck-ui{grid-template-columns:1fr;grid-template-rows:auto 1fr auto auto}.deck-img{grid-row:1;justify-self:start;max-width:80%}.deck-img img{max-height:28vh}.deck-text{grid-row:2}}
-@media (prefers-reduced-motion:reduce){.deck-text.in>*,.deck-img.in{animation:none}.deck-gl,.deck-ui{transition:none}}
-.loading{padding-block:4rem;color:var(--muted);font-family:var(--font-meta);font-size:.8rem;text-align:center}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile img{transition:none}}
+@media(max-width:760px){
+  #lang{padding:.45rem 0}
+  /* phones: selected works one per line, all other lists in two even columns */
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 14px;margin-top:20px}
+  .grid.big{grid-template-columns:minmax(0,1fr);gap:44px}
+  .row{display:contents}.row::before{content:none}
+  .grid .piece{display:block;grid-column:auto;grid-row:auto}
+  .grid:not(.big) .piece img{aspect-ratio:1;object-fit:cover}
+  .piece i{display:block;height:1px;margin:0;background:var(--floor);transform:none}
+  .grid.big .piece i{margin:0 calc(var(--gut)*-1)}
+  .grid.big .tiny img{width:70%}
+  .sec{margin-top:44px}.sec.more{margin-top:84px}
+  .grid:not(.big) .cap{padding-top:.6rem}.grid:not(.big) .cap h2{font-size:1rem;letter-spacing:.06em;line-height:1.55}
+  .by a,.src a,.foot>*,.body p a{padding:.7rem 0}
+  .shows li{grid-template-columns:minmax(0,1fr)}
+  .bar nav{gap:0 1rem}.bar nav a{padding:.45rem 0}
+  .cover img{object-position:79% 50%}
+  .work,.about,.quote{grid-template-columns:minmax(0,1fr)}
+  .text{position:static}
+  .notes ol{columns:1}
+  .list a{grid-template-columns:64px minmax(0,1fr) auto;gap:0 1rem}
+  .list img{width:64px;height:52px}
+  .list .m{grid-column:2;grid-row:2}.list img{grid-row:1/3}.list .y{grid-row:1;grid-column:3}
+  .list h2{font-size:1.2rem}
+}
+@media(prefers-reduced-motion:reduce){.piece i{transition:none}}
 </style>
-
 </head>
 <body>
-<header class="bar">
-  <div class="bar-in">
-    <a class="brand" href="#"><b>Demian Yuen</b></a>
-    <nav class="nav" aria-label="Main">
-      <a href="#" data-nav="works">Works</a>
-      <a href="#about" data-nav="about">About</a>
-      <a href="https://www.instagram.com/studio_homotomo/" target="_blank" rel="noopener">Instagram</a>
-    </nav>
-  </div>
-</header>
-
-<main id="app"><div class="loading">Loading…</div></main>
-
-<footer class="foot"><div class="wrap"><span>© Demian Yuen · Studio Homotomo · Hong Kong</span><span>www.homotomo.com</span></div></footer>
-
+<header class="bar"><a class="brand" href="#">Demian Yuen</a>
+<nav aria-label="主選單"><a href="#shop" data-nav="shop">家具</a><a href="#artworks" data-nav="artworks">作品</a><a href="#exhibitions" data-nav="exhibitions">展覽</a><a href="#collaborations" data-nav="collaborations">合作</a><a href="#about" data-nav="about">關於</a><button type="button" id="lang" lang="en" aria-label="Switch to English">EN</button></nav></header>
+<main id="app"><p class="msg">載入中…</p></main>
+<footer class="foot"><span id="own">© Demian Yuen，好木多磨工作室，香港</span><a href="https://www.instagram.com/studio_homotomo/" target="_blank" rel="noopener">Instagram</a><span>www.homotomo.com</span></footer>
 <script>
 (function(){
   const app=document.getElementById('app');
-  // Digital Art appears as a filter once a work with that category is added to works.json
-  const ALL_CATS=['All','Digital Art','Chairs','Cabinets & Shelves','Tables','Small Carvings','Objects'];
-  let CATS=ALL_CATS;
-  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const tileMedia=w=>w.video
-    ? `<video src="${w.video.src}" poster="${w.video.poster||w.tile}" muted loop playsinline ${reduce?'':'autoplay'} preload="metadata" aria-label="${esc(w.title)}"></video><span class="moving">MOVING</span>`
-    : `<img src="${w.tile}" alt="${esc(w.title)}" loading="lazy" width="900" height="675">`;
-  let WORKS=[], filter='All';
-  try{ filter=localStorage.getItem('homotomo-filter')||'All'; }catch(e){}
-  if(!CATS.includes(filter)) filter='All';
-
+  const FURNITURE=['Chairs','Cabinets & Shelves','Tables'];
+  // The menu. A work can stand on more than one page; edit the lists to move it.
+  // Text pairs are [繁體中文, English].
+  const PAGES={
+    shop:{title:['家具','Furniture'],text:['椅子、櫃子和桌子，每一件都在香港手造。想查詢某件作品，可以在 Instagram 找我喔。','Chairs, cabinets and tables, each made by hand in Hong Kong. Write to me on Instagram to ask about a piece.'],
+      has:w=>FURNITURE.includes(w.category)||['baby-cot','cat-tub'].includes(w.slug)},
+    artworks:{title:['作品','Works'],text:['小木雕與花器，可以觀看，也可以握在手裡。','Small carvings and vessels, made for looking at and for holding.'],
+      has:w=>['Small Carvings','Sculpture','Digital Art'].includes(w.category)||['hill-vases','waiting'].includes(w.slug)},
+    exhibitions:{title:['展覽','Exhibitions'],shows:[
+        [['2023年','2023'],['同舟共濟','In the Same Boat'],['於金鐘統一中心展出','Shown at United Centre, Admiralty']],
+        [['2021年12月','December 2021'],['在廢墟尋找重生','Searching for Rebirth in the Ruins'],['喃 × 好木多磨微展覽，12月18日至26日','Micro-exhibition, Nam Nam × Studio Homotomo, 18 to 26 December']],
+        [['2021年','2021'],['「Made in Hong Kong」香港製工藝展','“Made in Hong Kong” Arts & Crafts Exhibition'],['聯展','Co-exhibition']],
+        [['2019年2月','February 2019'],['人類紀的序曲','Prelude to the Anthropocene'],['與 Wewah 合作的彩繪鋼琴，於添馬公園展出','Painted piano with Wewah, shown at Tamar Park']]],
+      has:w=>['boy-on-mushroom-cloud','in-the-same-boat','anthropocene-prelude'].includes(w.slug)},
+    collaborations:{title:['合作','Collaborations'],text:['與書店、朋友，或把作品帶回家的人一起完成的作品。','Work shaped together with a bookshop, a friend, or the person who took the piece home.'],
+      has:w=>['boy-on-mushroom-cloud','hill-vases','anthropocene-prelude','free-pricing','elephants-on-cloud'].includes(w.slug)},
+  };
+  const GROUPS={'All':'全部','Chairs':'椅子','Cabinets & Shelves':'櫃與架','Tables':'桌几'};
+  const IG='https://www.instagram.com/';
+  let WORKS=[], view='photos', group='All', lang='zh';   // Traditional Chinese unless the visitor chose English
+  const t=(zh,en)=>lang==='zh'?zh:en, pick=a=>t(a[0],a[1]);
+  const of=(w,k)=>lang==='zh'&&w.zh&&w.zh[k]||w[k];
+  try{ view=localStorage.getItem('homotomo-view')||view; if(localStorage.getItem('homotomo-lang')==='en')lang='en'; }catch(e){}
+  const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  const fmtDate=d=>{const [y,m]=d.split('-');return `${MONTHS[+m-1]} ${y}`;};
+  const when=d=>{const [y,m]=d.split('-');if(lang==='zh')return y+'年'+(+m)+'月';return MONTHS[+m-1]+' '+y;};
+  function nav(which){document.querySelectorAll('[data-nav]').forEach(a=>{
+    if(a.dataset.nav===which)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
 
-  function setNav(which){
-    document.querySelectorAll('[data-nav]').forEach(a=>{
-      if(a.dataset.nav===which) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
-    });
+  // Photo sizes: pieces sharing a floor get about the same visual area whatever their shape,
+  // then one of them is made larger so the row has a lead. No photo stands taller than about
+  // two thirds of a laptop screen (6 columns for a square, 9 for a wide one).
+  const FIRST=[[1],[1.1,.9]], LEADS=[[1.35,.8],[.85,1.15,.85],[.8,1.3],[1]];
+  // On the home page small objects take less room than furniture, as they do in real life.
+  const tiny=w=>PAGES.artworks.has(w);
+  function photos(list,LEAD=LEADS,home=false){
+    let html=`<div class="grid${LEAD===FIRST||list.length<4?' big':''}">`,i=0,r=0;
+    while(i<list.length){
+      const lead=LEAD[r%LEAD.length], set=list.slice(i,i+lead.length), n=set.length, sm=set.map(w=>home&&tiny(w));
+      const ratio=set.map(w=>w.images[0].w/w.images[0].h);
+      const want=ratio.map((q,k)=>lead[k]*(sm[k]?.6:1)*Math.sqrt(q)), sum=want.reduce((a,b)=>a+b,0);
+      const room=n===1?9:13-n;
+      const span=ratio.map((q,k)=>Math.max(home&&!sm[k]?3:2,Math.min(sm[k]?Math.round(3.6*Math.sqrt(q)):9,Math.floor(6.2*q),Math.floor(room*want[k]/sum))));
+      const used=span.reduce((a,b)=>a+b,0), gap=n>1?Math.floor((12-used)/(n-1)):0;
+      let at=n===1?(list.length===1?1:Math.floor((12-used)/2)+1):1;
+      html+='<div class="row">'+set.map((w,k)=>{
+        const m=w.images[0], start=(k===n-1&&n>1)?13-span[k]:at; at+=span[k]+gap;
+        const small=n>1&&lead[k]<1?' small'+(k===n-1?' right':''):'';
+        return `<a class="piece f${start} s${span[k]}${small}${sm[k]?' tiny':''}" href="#w-${w.slug}"><img src="${m.src}" alt="" width="${m.w}" height="${m.h}" loading="lazy"><i></i><div class="cap"><h2>${esc(of(w,'title'))}</h2><span>${esc(of(w,'materials'))}${t('，',', ')}${esc(w.year)}</span></div></a>`;
+      }).join('')+'</div>';
+      i+=n; r++;
+    }
+    return html+'</div>';
   }
+  const table=list=>'<ul class="list">'+list.map(w=>`<li><a href="#w-${w.slug}"><img src="${w.images[0].src}" alt="" loading="lazy" width="84" height="63"><h2>${esc(of(w,'title'))}</h2><span class="m">${esc(of(w,'materials'))}</span><span class="y">${esc(w.year)}</span></a></li>`).join('')+'</ul>';
 
-  function home(){
-    setNav('works');
-    document.title='Demian Yuen';
-    const counts={}; WORKS.forEach(w=>counts[w.category]=(counts[w.category]||0)+1);
-    CATS=ALL_CATS.filter(c=>c==='All'||counts[c]);
-    if(!CATS.includes(filter)) filter='All';
-    const list=WORKS.filter(w=>filter==='All'||w.category===filter);
-    app.innerHTML=`
-      <div class="filters" role="group" aria-label="Filter by category">
-        ${CATS.map(c=>`<button type="button" data-cat="${c}" aria-pressed="${c===filter}">${c}<small>${c==='All'?WORKS.length:(counts[c]||0)}</small></button>`).join('')}
-      </div>
-      <section class="grid" aria-label="Works">
-        ${list.map(w=>`
-          <a class="tile" href="#w-${w.slug}">
-            ${tileMedia(w)}
-            <div class="cap"><h2>${esc(w.title)}</h2><div class="m">${esc(w.kind)}</div></div>
-          </a>`).join('')}
-      </section>`;
-    app.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>{
-      filter=b.dataset.cat; try{localStorage.setItem('homotomo-filter',filter);}catch(e){}
-      const y=window.scrollY; home(); window.scrollTo(0,y);
+  // Upright phones get their own crop of the cover, framed exactly as the wide file would be
+  const cover=()=>`<h1 class="vh" tabindex="-1">${t('Demian Yuen，好木多磨工作室','Demian Yuen, Studio Homotomo')}</h1><div class="hero"><a class="cover" href="#works" aria-label="${t('看全部作品','See all pieces')}"><picture><source media="(max-width:760px) and (max-aspect-ratio:3/4)" srcset="img/cover-v2-phone-810.jpg 810w, img/cover-v2-phone-1148.jpg 1148w" sizes="max(100vw, 75vh)" width="1148" height="1530"><img src="img/cover-v2-1920.jpg" srcset="img/cover-v2-1920.jpg 1920w, img/cover-v2-2720.jpg 2720w" sizes="max(100vw, 178vh)" fetchpriority="high" alt="${t('午後陽光下，一大一小兩隻胡桃木大象站在木雲上，放在小山形的椅子上','A big and a small walnut elephant on a wooden cloud, standing on a hill-shaped stool in afternoon light')}" width="2720" height="1530"></picture></a><p class="say">${t('希望透過創作，<br>為世界帶來一點溫暖。','Through making, I hope to bring<br>a little warmth to the world.')}</p></div>`;
+  // Draws the home page (no key) or one of the menu pages
+  function page(key){
+    const p=PAGES[key]; nav(key||''); document.title=(p?pick(p.title)+' · ':'')+'Demian Yuen';
+    const all=p?WORKS.filter(p.has):WORKS;
+    const groups=key==='shop'?['All',...FURNITURE]:['All'];
+    if(!groups.includes(group)) group='All';
+    const list=all.filter(w=>group==='All'||w.category===group);
+    const feat=list.filter(w=>w.featured), split=!p&&view==='photos'&&feat.length>0;
+    const btn=(k,v,label,on)=>`<button type="button" data-${k}="${esc(v)}" aria-pressed="${on}">${esc(label)}</button>`;
+    app.innerHTML=(p?`<div class="page"><h1>${esc(pick(p.title))}</h1>${p.text?`<p>${esc(pick(p.text))}</p>`:''}${p.shows?`<ul class="shows">${p.shows.map(s=>`<li><span>${esc(pick(s[0]))}</span><div><h2>${esc(pick(s[1]))}</h2><span>${esc(pick(s[2]))}</span></div></li>`).join('')}</ul>`:''}</div>`:cover())+
+      `<section id="works" tabindex="-1" aria-label="${t('作品圖片','Pieces')}">${split?`${photos(feat,FIRST,true)}<h2 class="sec more">${t('更多作品','More works')}</h2>`:''}${all.length>2?`<div class="tools">
+      ${groups.length>1?`<div role="group" aria-label="${t('分類','Filter')}">${groups.map(g=>btn('group',g,t(GROUPS[g],g),g===group)).join('')}</div>`:'<div></div>'}
+      <div role="group" aria-label="${t('顯示方式','View')}">${btn('view','photos',t('圖片','Photos'),view==='photos')+btn('view','list',t('列表','List'),view==='list')}</div></div>`:''}
+      ${view==='list'&&all.length>2?table(list):photos(split?list.filter(w=>!w.featured):list,LEADS,split)}</section>`;
+    app.querySelectorAll('.tools button').forEach(b=>b.addEventListener('click',()=>{
+      const k=b.dataset.group?'group':'view', v=b.dataset[k];
+      if(k==='group')group=v;else{view=v;save('homotomo-view',v);}
+      page(key);
+      [...app.querySelectorAll('.tools button')].find(x=>x.dataset[k]===v).focus({preventScroll:true});
     }));
   }
 
   function work(slug){
-    const i=WORKS.findIndex(w=>w.slug===slug);
-    if(i<0) return home();
-    if(WORKS[i].deck && window.Deck && window.Deck.has(WORKS[i].deck)){
-      if(!app.querySelector('.grid')) home();
-      document.title=WORKS[i].title+' · Demian Yuen';
-      window.Deck.open(WORKS[i].deck,()=>{ location.hash=''; });
-      return 'deck';
-    }
-    setNav('works');
-    const w=WORKS[i], prev=WORKS[(i-1+WORKS.length)%WORKS.length], next=WORKS[(i+1)%WORKS.length];
-    document.title=`${w.title} · Demian Yuen`;
-    const [hero,...rest]=w.images;
-    // rhythm: pairs side by side, a lone last image (or every landscape after a pair) goes full width
-    const figs=rest.map((im,k)=>{
-      const full = (rest.length%2===1 && k===rest.length-1) || rest.length===1;
-      return `<figure class="${full?'full':''}"><img src="${im.src}" alt="${esc(w.title)}${', image '+(k+2)}" loading="lazy" width="${im.w}" height="${im.h}"></figure>`;
-    }).join('');
-    app.innerHTML=`
-      <article class="work">
-        <div class="date">${fmtDate(w.date)}</div>
-        <h1 class="headline"><b>${esc(w.title)}</b>${esc(w.headline)}</h1>
-        <div class="hero">${w.video
-          ? `<video src="${w.video.src}" poster="${w.video.poster||hero.src}" controls muted loop playsinline ${reduce?'':'autoplay'} aria-label="${esc(w.title)}"></video>`
-          : `<img src="${hero.src}" alt="${esc(w.title)}" width="${hero.w}" height="${hero.h}">`}</div>
-        <dl class="meta">
-          <div><dt>Wood</dt><dd>${esc(w.materials)}</dd></div>
-          <div><dt>Year</dt><dd>${esc(w.year)}</dd></div>
-          <div><dt>Category</dt><dd>${esc(w.category)}</dd></div>
-        </dl>
-        <div class="draft"><b>Draft</b> The headline is a placeholder and the text below is translated from the opening of the Instagram post. Full text to come.</div>
-        <div class="story">
-          ${w.notes.map(n=>`<p>${esc(n.text)}…</p><p class="src">${fmtDate(n.date)} · <a href="https://www.instagram.com/p/${n.shortcode}/" target="_blank" rel="noopener">Read the original on Instagram</a></p>`).join('')}
-        </div>
-        ${figs?`<div class="gallery">${figs}</div>`:''}
-        <nav class="pn" aria-label="Previous and next work">
-          <a class="prev" href="#w-${prev.slug}"><small>Previous</small><span>${esc(prev.title)}</span></a>
-          <a class="next" href="#w-${next.slug}"><small>Next</small><span>${esc(next.title)}</span></a>
-        </nav>
-      </article>`;
+    const i=WORKS.findIndex(w=>w.slug===slug); if(i<0) return page();
+    const n=WORKS.length,w=WORKS[i],prev=WORKS[(i-1+n)%n],next=WORKS[(i+1)%n];
+    const from=Object.keys(PAGES).find(k=>PAGES[k].has(w)); nav(PAGES[last]&&PAGES[last].has(w)?last:from); document.title=of(w,'title')+' · Demian Yuen';
+    // a wide first photo leads at full width; upright and square ones go side by side
+    const wide=!w.pair&&(w.images[0].w/w.images[0].h>1.1||w.images.length===1), odd=(w.images.length-(wide?1:0))%2===1;
+    app.innerHTML=`<article class="work">
+      <div class="text"><h1>${esc(of(w,'title'))}</h1><div>
+        <p class="lead">${esc(of(w,'title')+of(w,'headline'))}</p>
+        <dl><div><dt>${t('材料','Material')}</dt><dd>${esc(of(w,'materials'))}</dd></div><div><dt>${t('年份','Year')}</dt><dd>${esc(w.year)}</dd></div><div><dt>${t('類別','Type')}</dt><dd>${esc(of(w,'kind'))}</dd></div></dl>
+        ${w.notes.map(n=>`<p>${esc(t(n.zh||n.text,n.text))}</p><p class="src">${when(n.date)}${t('，節錄自 ',', translated from ')}<a href="${IG}p/${n.shortcode}/" target="_blank" rel="noopener">${t('Instagram 帖子','the Instagram post')}</a></p>`).join('')}
+        ${PAGES.shop.has(w)?`<a class="ask" href="${IG}studio_homotomo/" target="_blank" rel="noopener">${t('在 Instagram 查詢這件作品','Ask about this piece on Instagram')}</a>`:''}
+      </div></div>
+      <div class="shots">${w.images.map((m,k)=>`<figure class="${(wide&&k===0)||(odd&&k===w.images.length-1&&m.w/m.h>1.1)?'full':''}"><img src="${m.src}" alt="${esc(of(w,'title'))}${t('，圖片 ',', image ')}${k+1}" width="${m.w}" height="${m.h}" ${k?'loading="lazy"':''}>${m.cap?`<figcaption>${esc(pick(m.cap))}</figcaption>`:''}</figure>`).join('')}</div>
+    </article>
+    <nav class="pn" aria-label="${t('上一件和下一件作品','Previous and next work')}"><a href="#w-${prev.slug}"><small>${t('上一件','Previous')}</small><span>${esc(of(prev,'title'))}</span></a><a href="#w-${next.slug}"><small>${t('下一件','Next')}</small><span>${esc(of(next,'title'))}</span></a></nav>`;
   }
 
-
-  // Demian's own words, translated from the Chinese captions of his Instagram posts
+  // Demian's own words from Instagram: z is the original Chinese, t the English translation
   const NOTES=[
-    {t:'We hope to make objects with humanity, objects that carry human warmth. That is one of the reasons Studio Homotomo began.',w:'free-pricing',n:'Free Pricing Project',y:'2019',sc:'B2TOp7SgUlI'},
-    {t:'I love hugging people, because in a hug I feel a kind of communication between people that goes beyond words.',w:'hug-armchair',n:'Hug Armchair',y:'2021',sc:'CSwQjl-pswZ'},
-    {t:'I wanted a chair that carries what people carry, holding up the home like a small hill at your back. Mountains are born of the earth, and to the earth they return.',w:'hill-chair',n:'Hill Chair',y:'2021',sc:'CO7sUl2A_Kb'},
-    {t:'Every time I make a piece for someone, by the time it is finished it feels as if we have been talking for half a year. Sometimes you talk and I listen; sometimes I talk and you listen; sometimes we are both silent, and still we look at each other.',w:'round-tables',n:'A Family of Walnut and Oak Tables',y:'2021',sc:'CW5xoW0PmOJ'},
-    {t:'The negative space between the shelves shapes how we feel a space. Everything in horizontal balance gives people a sense of calm.',w:'begonia-walnut-cabinet',n:'Begonia Glass Walnut Cabinet',y:'2021',sc:'CSJRDjJpROv'},
-    {t:'As our times are, so are our chairs. A chair shapes the spirit of the people of its moment, and reflects the times they live in.',w:'high-chair',n:'High Chair',y:'2022',sc:'CdwZ2lfP2i4'},
-    {t:'After listening to their stories, something of the people stays behind in the studio. You cannot see it, yet you can feel that it is there.',w:'duomo-hug-chair',n:'Homotomo Hug Chair',y:'2022',sc:'CjzselBPYhW'},
-    {t:'So I gave the studio one rule: if I can carry it in my arms, I can make it.',w:'beacon-cabinet',n:'Beacons Everywhere',y:'2022',sc:'CaYzrpyv6rG'},
-    {t:'I believe love is the only thing that can travel beyond time and space. Little pieces of wood do not swing like the stock index. Your hands can hold them tight, and they hold your heart in turn.',w:'love-marks',n:'Marks to Find Each Other in the Next Life',y:'2024',sc:'C3UuZIZxLO8'},
-    {t:'When I want to think something through, I start working with my hands. The flow comes, and the answer no longer needs an answer. It all runs into the river called time.',w:'miss-mushroom',n:'Miss Mushroom',y:'2024',sc:'C3PcSPPP_uX'},
+    {t:'We hope to make objects with humanity, objects that carry human warmth. That is one of the reasons Studio Homotomo began.',w:'free-pricing',n:'Free Pricing Project',y:'2019',sc:'B2TOp7SgUlI',z:'我們希望能夠製作具有人性，具有人的溫度的器物，這是成立好木多磨其中的初心。'},
+    {t:'I love hugging people, because in a hug I feel a kind of communication between people that goes beyond words.',w:'hug-armchair',n:'Hug Armchair',y:'2021',sc:'CSwQjl-pswZ',z:'我十分喜歡跟人擁抱，因為擁抱時，深深感覺到人與人之間超越言語的溝通。'},
+    {t:'Mountains are born of the earth, and to the earth they return. In living, people and nature live together, lean on one another, and draw life from each other’s character. I think this is the feeling I want to bring to people through objects.',w:'hill-chair',n:'Hill Chair',y:'2021',sc:'CO7sUl2A_Kb',z:'山生於土地，也歸於土地。在生的過程裡，人與自然一起活著，彼此相互依靠著，並從大家的個性中獲得生命能量，想來這便是我想透過器物所帶給人的感受了吧。'},
+    {t:'Sometimes you talk a lot and I listen; or I talk, and you listen patiently too; and sometimes we are both silent, and still we look at each other.',w:'round-tables',n:'A Family of Walnut and Oak Tables',y:'2021',sc:'CW5xoW0PmOJ',z:'有時候你們說得多時，我便在聽；或是我在說時，你們也耐心在聽；也有時候是彼此也在沉默著，但仍然凝視著對方。'},
+    {t:'The negative space between the shelves is key to how the eye feels a space. Everything in horizontal balance gives people a sense of steadiness and calm.',w:'begonia-walnut-cabinet',n:'Begonia Glass Walnut Cabinet',y:'2021',sc:'CSJRDjJpROv',z:'層板與層板之間形成的負空間對人的視覺起了很關鍵的空間感受，一切橫向平衡的事物，能給予人平穩安心的感覺。'},
+    {t:'As our times are, so are our chairs.',w:'high-chair',n:'High Chair',y:'2022',sc:'CdwZ2lfP2i4',z:'我們的時代怎樣，我們的椅子便是怎樣。'},
+    {t:'Something of their character and their thoughts stays behind in the studio. You cannot see it, yet you can feel that it is there, like breath, flickering among murmurs.',w:'duomo-hug-chair',n:'Homotomo Hug Chair',y:'2022',sc:'CjzselBPYhW',z:'他們的個性、特質與心念也會留在工作室裡頭，那是看不到的，卻又讓人感知到存在的東西，像氣一樣，閃爍在呢喃囈語間。'},
+    {t:'I gave the studio one rule: if I can carry it in my arms, I can make it. If I can’t, I won’t.',w:'beacon-cabinet',n:'Beacons Everywhere',y:'2022',sc:'CaYzrpyv6rG',z:'給工作室定下規則，只要是一個小磨能抱得起的，便能作，抱不起的，便不作了。'},
+    {t:'Little pieces of wood do not swing like the Hang Seng Index. At least your hands can hold them tight, and the wood wraps around your heart in turn, and steadies it.',w:'love-marks',n:'Marks to Find Each Other in the Next Life',y:'2024',sc:'C3UuZIZxLO8',z:'小木頭不會像恆指股市指數那樣劇烈波動，至少你的雙手緊緊握住了它們，小木頭也同樣包裹著你的心靈，安穩著你的心靈。'},
+    {t:'When I want to think something through, I start working with my hands. The flow comes, and the “answer” no longer has an answer. It all runs into the river called “time”.',w:'miss-mushroom',n:'Miss Mushroom',y:'2024',sc:'C3PcSPPP_uX',z:'當想「想」東西時，便動手。心流便出來，「答案」也不再有答案。它們通通都流進了去名為「時間」的河。'},
   ];
   function about(){
-    setNav('about');
-    document.title='About · Demian Yuen';
-    app.innerHTML=`
-      <figure class="about-hero">
-        <img src="img/about-elephants.jpg" alt="Two walnut elephants on a wooden stool in afternoon light" width="1080" height="608">
-        <figcaption><blockquote>Through making, I hope to bring a little warmth to the world.</blockquote><cite>Demian Yuen</cite></figcaption>
-      </figure>
-      <section class="about">
-        <div>
-          <h1>Demian Yuen</h1>
-          <p class="role">Artist based in Hong Kong</p>
-          <span class="redline" aria-hidden="true"></span>
-        </div>
-        <div class="body">
-          <p class="lede">Founder and Furniture Designer at Studio Homotomo, a design and technology studio.</p>
-          <p>I graduated in 2018 with a Bachelor of Arts in Creative Media from City University of Hong Kong.</p>
-          <p>I founded Studio Homotomo in 2020 and ran its labs division until 2023. In 2021 I joined the co-exhibition &ldquo;Made in Hong Kong&rdquo; Arts &amp; Crafts Exhibition, and from there I turned my practice from furniture design toward sculpture and generative media art.</p>
-          <p>My work spans from 2D data visualizations, especially maps, to immersive 3D terrain simulations, with a focus on theoretical physics, astronomy, flocking simulations and audio visualizations.</p>
-          <p>Currently I teach Generative Art in an Employees Retraining Board course.</p>
-          <dl class="contact">
-            <dt>Studio</dt><dd>Studio Homotomo</dd>
-            <dt>Instagram</dt><dd><a href="https://www.instagram.com/studio_homotomo/" target="_blank" rel="noopener">@studio_homotomo</a></dd>
-            <dt>Based in</dt><dd>Hong Kong</dd>
-          </dl>
-        </div>
-      </section>
-      <section class="notes" aria-labelledby="notes-h">
-        <h2 id="notes-h">From the workshop</h2>
-        <p class="sub">Words from my Instagram posts, translated from Chinese.</p>
-        <ol>${NOTES.map(n=>`<li><p>${esc(n.t)}</p><span class="by"><a href="#w-${n.w}">${esc(n.n)}</a> · ${n.y} · <a href="https://www.instagram.com/p/${n.sc}/" target="_blank" rel="noopener">Instagram</a></span></li>`).join('')}</ol>
-      </section>`;
+    nav('about'); document.title=t('關於','About')+' · Demian Yuen';
+    app.innerHTML=`<section class="about">
+      <figure><img src="img/about-demian.jpg" alt="${t('Demian 在工作室天台，倚著親手造的大型白橡木龍貓仔','Demian on the workshop rooftop, leaning on a large white oak creature made in the studio')}" width="1440" height="1280"></figure>
+      <div class="body"><h1>Demian Yuen</h1>
+        ${t(`<p class="lead">香港藝術家，好木多磨工作室（Studio Homotomo）創辦人及家具設計師。工作室結合設計與科技。</p>
+        <p>2018 年畢業於香港城市大學，取得創意媒體文學士學位。</p>
+        <p>2020 年，創立好木多磨工作室，並主理其實驗部門至 2023 年。2021 年，參加了聯展「Made in Hong Kong」香港製工藝展，自此由家具設計轉向雕塑。</p>
+        <p>現在是 AI 課程導師，同時探索功能性雕塑與雕塑性家具之間的界線。</p>`,`<p class="lead">Artist based in Hong Kong. Founder and Furniture Designer at Studio Homotomo, a design and technology studio.</p>
+        <p>Demian graduated in 2018 with a Bachelor of Arts in Creative Media from City University of Hong Kong.</p>
+        <p>Demian founded Studio Homotomo in 2020 and ran its labs division until 2023. In 2021 came the co-exhibition &ldquo;Made in Hong Kong&rdquo; Arts &amp; Crafts Exhibition, and from there a turn from furniture design toward sculpture.</p>
+        <p>Demian now teaches AI courses, while exploring the boundary between functional sculpture and sculptural furniture.</p>`)}
+        <p><a href="${IG}studio_homotomo/" target="_blank" rel="noopener">@studio_homotomo</a></p></div>
+    </section>
+    <section class="quote"><p>${t('希望透過創作，為世界帶來一點溫暖。','Through making, I hope to bring a little warmth to the world.')}</p><img src="img/about-three-elephants.jpg" alt="${t('圓木椅上的三隻胡桃木小象','Three small walnut elephants on a round wooden stool')}" width="1440" height="810" loading="lazy"></section>
+    <section class="notes"><h2>${t('工作室札記','From the workshop')}</h2><p>${t('節錄自我的 Instagram 帖子。','Words from my Instagram posts, translated from Chinese.')}</p>
+      <ol>${NOTES.map(n=>`<li><p>${esc(t(n.z,n.t))}</p><span class="by"><a href="#w-${n.w}">${esc(of(WORKS.find(w=>w.slug===n.w),'title'))}</a>${t('，',', ')}${n.y}${t('，',', ')}<a href="${IG}p/${n.sc}/" target="_blank" rel="noopener">Instagram</a></span></li>`).join('')}</ol></section>`;
   }
 
+  let last='', started=false;
+  const seen={};   // scroll position per page, so coming back from a work returns to the same spot
+  const isList=h=>h===''||h==='works'||Object.hasOwn(PAGES,h);
+  const has=h=>Object.hasOwn(PAGES,h);
+  const onCover=h=>!(h==='about'||has(h)||WORKS.some(w=>'w-'+w.slug===h)||(!WORKS.length&&h.startsWith('w-')));
+  function draw(h){
+    document.body.classList.toggle('on-cover',onCover(h));
+    if(h==='about')about();else if(h.startsWith('w-'))work(h.slice(2));else page(has(h)?h:'');
+  }
   function route(){
-    const h=location.hash.replace(/^#/,'');
-    if(window.Deck) window.Deck.close();
-    let r;
-    if(h==='about') about();
-    else if(h.startsWith('w-')) r=work(h.slice(2));
-    else home();
-    if(r!=='deck') window.scrollTo(0,0);
+    const h=location.hash.slice(1); draw(h);
+    if(isList(h)&&last.startsWith('w-')&&seen[h])window.scrollTo(0,seen[h]);
+    else if(h==='works')document.getElementById('works').scrollIntoView();
+    else window.scrollTo(0,0);
+    // keyboard and screen reader users continue from the new page, or from the work they came back from
+    if(started){
+      const back=isList(h)&&last.startsWith('w-')&&app.querySelector('a[href="#'+last+'"]');
+      const to=back||(h==='works'?document.getElementById('works'):app.querySelector('h1'));
+      if(to){if(!back)to.tabIndex=-1;to.focus({preventScroll:true});}
+    }
+    started=true; last=h;
   }
-
-  fetch('works.json').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })
-    .then(d=>{ WORKS=d; route(); window.addEventListener('hashchange',route); })
-    .catch(()=>{ app.innerHTML='<div class="loading">Could not load the works. Please refresh the page.</div>'; });
+  const LABEL={shop:PAGES.shop.title,artworks:PAGES.artworks.title,exhibitions:PAGES.exhibitions.title,collaborations:PAGES.collaborations.title,about:['關於','About']};
+  const sw=document.getElementById('lang');
+  function chrome(){   // the parts outside #app: menu, switch, footer
+    document.documentElement.lang=t('zh-Hant-HK','en');
+    document.querySelectorAll('[data-nav]').forEach(a=>{a.textContent=pick(LABEL[a.dataset.nav]);});
+    document.querySelector('.bar nav').setAttribute('aria-label',t('主選單','Main'));
+    sw.textContent=t('EN','繁中'); sw.setAttribute('aria-label',t('Switch to English','轉用繁體中文')); sw.lang=t('en','zh-Hant-HK');
+    document.getElementById('own').textContent=t('© Demian Yuen，好木多磨工作室，香港','© Demian Yuen, Studio Homotomo, Hong Kong');
+  }
+  sw.addEventListener('click',()=>{const y=scrollY;lang=t('en','zh');save('homotomo-lang',lang);chrome();draw(location.hash.slice(1));window.scrollTo(0,y);});
+  chrome();
+  addEventListener('scroll',()=>{const h=location.hash.slice(1);if(isList(h)&&h===last)seen[h]=scrollY;},{passive:true});
+  document.querySelectorAll('.bar a').forEach(a=>a.addEventListener('click',()=>{delete seen[a.hash.slice(1)];}));
+  document.body.classList.toggle('on-cover',onCover(location.hash.slice(1)));   // set before the data arrives, so nothing jumps
+  fetch('works.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(d=>{WORKS=d;route();addEventListener('hashchange',route);})
+    .catch(()=>{app.innerHTML='<p class="msg" role="alert">'+t('未能載入作品，請重新整理頁面。','Could not load the works. Please refresh the page.')+'</p>';});
 })();
 </script>
-
 </body>
 </html>
