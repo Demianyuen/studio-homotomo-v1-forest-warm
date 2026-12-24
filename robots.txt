@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://studio-homotomo-v1-forest-warm.vercel.app/sitemap.xml
+Sitemap: https://homotomo.com/sitemap.xml

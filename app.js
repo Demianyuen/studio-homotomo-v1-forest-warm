@@ -124,7 +124,6 @@ function site(WORKS,lang,view='photos',group='All'){
 // Two text pages for people who arrive with a question. Every statement comes from Demian's own
   // posts or from the works on this site; prices, lead times and stock are left out on purpose.
   const ask=(zh,en)=>`<a href="${IG}studio_homotomo/" target="_blank" rel="noopener">${t(zh,en)}</a>`;
-  const post=(code)=>`<a href="${IG}p/${code}/" target="_blank" rel="noopener">${t('Instagram 帖子','Instagram post')}</a>`;
   const shelf=(slugs,label)=>`<section aria-label="${label}">${photos(slugs.map(get))}</section>`;
   const gifts=()=>`<div class="page"><h1>${t('木製禮物','Wooden Gifts')}</h1><p>${t('在香港手造的木雕和木器，有些刻上名字，有些為一個家、一隻貓貓而造。','Carvings and wooden objects made by hand in Hong Kong. Some carry a name; some were made for one home, or for one cat.')}</p></div>
     ${shelf(['love-marks','owls-on-the-moon','moon-rabbits','godzilla','little-elephant','miss-mushroom','whale-ferry'],t('木製禮物作品','Pieces made as gifts'))}
@@ -135,8 +134,8 @@ function site(WORKS,lang,view='photos',group='All'){
       <p>${t(`${link('godzilla')}是一位朋友送給伴侶的禮物。${link('baby-cot')}由一位媽媽為寶寶訂造，${link('maple-bench-and-stool')}則為一家三口而造。`,`${link('godzilla')} was a gift from a friend to their partner. ${link('baby-cot')} was ordered by a mother for her baby, and ${link('maple-bench-and-stool')} was made for a family of three.`)}</p>
       <h2>${t('送給貓貓','For a cat')}</h2>
       <p>${t(`${link('hill-chair-and-cat')}給同住的貓貓留了一個皮革座位，${link('cat-tub')}是第一件為貓貓造的木器。`,`${link('hill-chair-and-cat')} keeps a leather seat for the cat of the house. ${link('cat-tub')} was the first piece made for a cat.`)}</p>
-      <h2>${t('想訂造一件','Asking for one')}</h2>
-      <p>${t(`2024 年 2 月，我在 ${post('C3UuZIZxLO8')}寫過：「若有朋友仔想訂製小兔子或其他動物仔也十分歡迎喔，只要你發來希望鐫刻上名字便可以了。」想知道現在能造什麼、價錢和時間，${ask('可以在 Instagram 找我喔','')}。`,`In February 2024 I wrote in an ${post('C3UuZIZxLO8')} that anyone who would like a little rabbit or another animal is very welcome, and only needs to send the name to be engraved. For what can be made now, the price and the time it takes, ${ask('','write to me on Instagram')}.`)}</p>
+      <h2>${t('聯絡','Get in touch')}</h2>
+      <p>${t(`歡迎${ask('在 Instagram 聯絡我','')}。`,`You are welcome to ${ask('','contact me on Instagram')}.`)}</p>
     </div>`;
   // [question, answer] in the current language; the answers may hold links
   const faq=()=>{
@@ -146,9 +145,8 @@ function site(WORKS,lang,view='photos',group='All'){
       [t('工作室做過什麼作品？','What has the studio made?'),t(`這個網站收錄了 ${WORKS.length} 件作品：<a href="${to('/furniture')}">椅子、櫃子和桌子等家具</a>，以及<a href="${to('/works')}">小木雕與花器</a>。`,`This site shows ${WORKS.length} pieces: <a href="${to('/furniture')}">furniture such as chairs, cabinets and tables</a>, and <a href="${to('/works')}">small carvings and vessels</a>.`)],
       [t('用什麼木材？','Which woods are used?'),t('最常用的是胡桃木、楓木和白橡木，也用過櫸木、紅橡木、櫻桃木、紅檀和柚木。每件作品的頁面都寫明材料。','Mostly walnut, maple and white oak. Beech, red oak, cherry, padauk and teak also appear. Each piece lists its materials on its own page.')],
       [t('有適合送禮的木製品嗎？','Are there wooden pieces that suit a gift?'),t(`有。刻上名字的楓木兔子、一家三口的貓頭鷹，都是例子，可以看<a href="${to('/gifts')}">木製禮物</a>一頁。`,`Yes. Maple rabbits with engraved names and a family of three owls are two examples. See <a href="${to('/gifts')}">Wooden Gifts</a>.`)],
-      [t('可以訂造木雕或家具嗎？','Can I order a carving or a piece of furniture?'),t(`網站上不少作品都是應朋友和客人的委託而造，例如${link('baby-cot')}和${link('skateboard-stool')}。現在能否訂造、價錢和時間，要${ask('在 Instagram 問我','')}才準確。`,`Many of the pieces here were made on request, such as ${link('baby-cot')} and ${link('skateboard-stool')}. For what can be ordered now, the price and the time it takes, please ${ask('','ask me on Instagram')}.`)],
       [t('作品曾在哪裡展出？','Where has the work been shown?'),t(`包括「Made in Hong Kong」香港製工藝展（2021 年）、喃 × 好木多磨微展覽「在廢墟尋找重生」（2021 年）和金鐘統一中心（2023 年）。詳見<a href="${to('/exhibitions')}">展覽</a>。`,`Among others, the “Made in Hong Kong” Arts &amp; Crafts Exhibition (2021), the micro-exhibition “Searching for Rebirth in the Ruins” with Nam Nam (2021), and United Centre in Admiralty (2023). See <a href="${to('/exhibitions')}">Exhibitions</a>.`)],
-      [t('怎樣聯絡工作室？','How do I reach the studio?'),t(`在 Instagram 發訊息給 ${ask('@studio_homotomo','')}。`,`Send a message to ${ask('','@studio_homotomo')} on Instagram.`)],
+      [t('怎樣聯絡工作室？','How do I reach the studio?'),t(`歡迎在 Instagram 聯絡我：${ask('@studio_homotomo','')}。`,`You are welcome to contact me on Instagram: ${ask('','@studio_homotomo')}.`)],
     ];
   };
   const studio=()=>`<div class="page"><h1>${t('香港木雕工作室','A Wood Carving Studio in Hong Kong')}</h1><p>${t('關於好木多磨的幾個問題。','A few questions about Studio Homotomo.')}</p></div>
