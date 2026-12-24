@@ -1,4 +1,4 @@
-# Demian Yuen
+# Studio Homotomo
 
 Portfolio website for Demian Yuen (Studio Homotomo), Hong Kong.
 

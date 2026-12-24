@@ -134,7 +134,7 @@ dt{color:var(--soft)}dd{margin:0}
 :lang(zh) .notes h2{font-size:1.5rem}
 :lang(zh) .notes li p{font-weight:400;font-size:1.02rem;line-height:2.15;letter-spacing:.08em}
 /* the line starts under the gap between "Demian" and "Yuen", measured in the name's own size */
-.say{position:absolute;margin:0;pointer-events:none;top:clamp(104px,15vh,170px);left:calc(var(--gut) + 2.13*var(--name));white-space:nowrap;font:400 clamp(2.1rem,1.3rem + 2.3vw,3.7rem)/1.45 "Homotomo Hand",var(--serif);letter-spacing:.06em;color:var(--ink)}
+.say{position:absolute;margin:0;pointer-events:none;top:clamp(104px,15vh,170px);left:calc(var(--gut) + 2.05*var(--name));white-space:nowrap;font:400 clamp(2.1rem,1.3rem + 2.3vw,3.7rem)/1.45 "Homotomo Hand",var(--serif);letter-spacing:.06em;color:var(--ink)}
 :lang(en) .say{font-size:clamp(1.9rem,1.2rem + 2.1vw,3.4rem);letter-spacing:.01em}
 @media(max-width:760px) and (orientation:portrait){.say,:lang(en) .say{top:112px;font-size:min(calc((100vw - 110px)/9),2.7rem);letter-spacing:.02em}:lang(en) .say{letter-spacing:0}}
 /* the English menu takes two lines on phones */
