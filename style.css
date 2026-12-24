@@ -138,7 +138,7 @@ dt{color:var(--soft)}dd{margin:0}
 :lang(en) .say{font-size:clamp(1.9rem,1.2rem + 2.1vw,3.4rem);letter-spacing:.01em}
 @media(max-width:760px) and (orientation:portrait){.say,:lang(en) .say{top:112px;font-size:min(calc((100vw - 110px)/9),2.7rem);letter-spacing:.02em}:lang(en) .say{letter-spacing:0}}
 /* the English menu takes two lines on phones */
-@media(max-width:480px) and (orientation:portrait){:lang(en) .say{top:130px;line-height:1.2}}
+@media(max-width:480px) and (orientation:portrait){:lang(en) .say{top:136px;line-height:1.2}}
 @media(max-height:480px){.say,:lang(en) .say{top:70px;font-size:1.6rem}}
 #lang{padding:.7rem 0;color:var(--soft)}#lang:hover{color:var(--ink)}
 .on-cover #lang{color:var(--ink)}
@@ -182,3 +182,7 @@ dt{color:var(--soft)}dd{margin:0}
 :lang(zh) .guide h2{font-weight:400;letter-spacing:.1em}
 :lang(zh) .guide p,:lang(zh) .lead-in p{line-height:2.2}
 
+/* menu size (Demian asked for it larger, 2026-12-24); scales down where it would no longer fit on its line */
+.bar nav{font-size:clamp(15px,4.8px + 1.2vw,18px)}
+:lang(zh) .bar nav{font-size:clamp(17px,10px + .75vw,20px);font-weight:400}
+@media(max-width:760px){.bar nav{font-size:16px}:lang(zh) .bar nav{font-size:min(17px,4.5vw)}}
