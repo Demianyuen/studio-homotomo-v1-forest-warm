@@ -79,7 +79,7 @@ dt{color:var(--soft)}dd{margin:0}
 .src a,.body a,.by a{text-decoration:underline;text-decoration-color:var(--floor);text-underline-offset:.25em}
 .src a:hover,.body a:hover,.by a:hover{text-decoration-color:var(--red)}
 .shots .row{margin-top:clamp(16px,2vw,30px)}.shots .row:first-child{margin-top:0}
-.shots figure{margin:0;border-bottom:1px solid var(--floor)}
+.shots figure{margin:0;align-self:flex-start;border-bottom:1px solid var(--floor)}
 .shots figure:has(figcaption){border:0}.shots figure:has(figcaption) img{border-bottom:1px solid var(--floor)}
 .shots figcaption{padding-top:.5rem;font-size:.86rem;line-height:1.5;color:var(--soft);min-height:2.1rem}
 .ask{display:inline-block;margin-top:1.4rem;padding:.7rem 0;border-bottom:2px solid var(--red)}
