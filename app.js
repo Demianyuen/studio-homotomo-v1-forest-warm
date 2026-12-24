@@ -58,7 +58,7 @@ function site(WORKS,lang,view='photos',group='All'){
   const table=list=>'<ul class="list">'+list.map(w=>`<li><a href="${workUrl(w)}"><img src="/${w.images[0].src}" alt="" loading="lazy" width="84" height="63"><h2>${esc(of(w,'title'))}</h2><span class="m">${esc(of(w,'materials'))}</span><span class="y">${esc(w.year)}</span></a></li>`).join('')+'</ul>';
 
   // Upright phones get their own crop of the cover, framed exactly as the wide file would be
-  const cover=()=>`<h1 class="vh" tabindex="-1">${t('Demian Yuen，好木多磨工作室','Demian Yuen, Studio Homotomo')}</h1><div class="hero"><a class="cover" href="#works" aria-label="${t('看全部作品','See all pieces')}"><picture><source media="(max-width:760px) and (max-aspect-ratio:3/4)" srcset="/img/cover-v2-phone-810.jpg 810w, /img/cover-v2-phone-1148.jpg 1148w" sizes="max(100vw, 75vh)" width="1148" height="1530"><img src="/img/cover-v2-1920.jpg" srcset="/img/cover-v2-1920.jpg 1920w, /img/cover-v2-2720.jpg 2720w" sizes="max(100vw, 178vh)" fetchpriority="high" alt="${t('午後陽光下，一大一小兩隻胡桃木大象站在木雲上，放在小山形的椅子上','A big and a small walnut elephant on a wooden cloud, standing on a hill-shaped stool in afternoon light')}" width="2720" height="1530"></picture></a><p class="say">${t('希望透過創作，<br>為世界帶來一點溫暖。','Through making, I hope to bring<br>a little warmth to the world.')}</p></div>`;
+  const cover=()=>`<h1 class="vh" tabindex="-1">${t('Studio Homotomo 好木多磨工作室','Studio Homotomo')}</h1><div class="hero"><a class="cover" href="#works" aria-label="${t('看全部作品','See all pieces')}"><picture><source media="(max-width:760px) and (max-aspect-ratio:3/4)" srcset="/img/cover-v2-phone-810.jpg 810w, /img/cover-v2-phone-1148.jpg 1148w" sizes="max(100vw, 75vh)" width="1148" height="1530"><img src="/img/cover-v2-1920.jpg" srcset="/img/cover-v2-1920.jpg 1920w, /img/cover-v2-2720.jpg 2720w" sizes="max(100vw, 178vh)" fetchpriority="high" alt="${t('午後陽光下，一大一小兩隻胡桃木大象站在木雲上，放在小山形的椅子上','A big and a small walnut elephant on a wooden cloud, standing on a hill-shaped stool in afternoon light')}" width="2720" height="1530"></picture></a><p class="say">${t('希望透過創作，<br>為世界帶來一點溫暖。','Through making, I hope to bring<br>a little warmth to the world.')}</p></div>`;
   const section=(key)=>{
     const p=PAGES[key], all=p?WORKS.filter(p.has):WORKS;
     const groups=key==='shop'?['All',...FURNITURE]:['All'], g0=groups.includes(group)?group:'All';
@@ -121,7 +121,7 @@ function site(WORKS,lang,view='photos',group='All'){
     <section class="notes"><h2>${t('工作室札記','From the workshop')}</h2><p>${t('節錄自我的 Instagram 帖子。','Words from my Instagram posts, translated from Chinese.')}</p>
       <ol>${NOTES.map(n=>`<li><p>${esc(t(n.z,n.t))}</p><span class="by"><a href="${workUrl(get(n.w))}">${esc(of(WORKS.find(w=>w.slug===n.w),'title'))}</a>${t('，',', ')}${n.y}${t('，',', ')}<a href="${IG}p/${n.sc}/" target="_blank" rel="noopener">Instagram</a></span></li>`).join('')}</ol></section>`;
   }
-  // Two text pages for people who arrive with a question. Every statement comes from Demian's own
+// Two text pages for people who arrive with a question. Every statement comes from Demian's own
   // posts or from the works on this site; prices, lead times and stock are left out on purpose.
   const ask=(zh,en)=>`<a href="${IG}studio_homotomo/" target="_blank" rel="noopener">${t(zh,en)}</a>`;
   const post=(code)=>`<a href="${IG}p/${code}/" target="_blank" rel="noopener">${t('Instagram 帖子','Instagram post')}</a>`;
