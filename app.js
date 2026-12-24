@@ -30,30 +30,32 @@ function site(WORKS,lang,view='photos',group='All'){
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
   const when=d=>{const [y,m]=d.split('-');if(lang==='zh')return y+'年'+(+m)+'月';return MONTHS[+m-1]+' '+y;};
-  // Photo sizes: pieces sharing a floor get about the same visual area whatever their shape,
-  // then one of them is made larger so the row has a lead. No photo stands taller than about
-  // two thirds of a laptop screen (6 columns for a square, 9 for a wide one).
-  const FIRST=[[1],[1.1,.9]], LEADS=[[1.35,.8],[.85,1.15,.85],[.8,1.3],[1]];
-  // On the home page small objects take less room than furniture, as they do in real life.
-  const tiny=w=>PAGES.artworks.has(w);
-  function photos(list,LEAD=LEADS,home=false){
-    let html=`<div class="grid${LEAD===FIRST||list.length<4?' big':''}">`,i=0,r=0;
-    while(i<list.length){
-      const lead=LEAD[r%LEAD.length], set=list.slice(i,i+lead.length), n=set.length, sm=set.map(w=>home&&tiny(w));
-      const ratio=set.map(w=>w.images[0].w/w.images[0].h);
-      const want=ratio.map((q,k)=>lead[k]*(sm[k]?.6:1)*Math.sqrt(q)), sum=want.reduce((a,b)=>a+b,0);
-      const room=n===1?9:13-n;
-      const span=ratio.map((q,k)=>Math.max(home&&!sm[k]?3:2,Math.min(sm[k]?Math.round(3.6*Math.sqrt(q)):9,Math.floor(6.2*q),Math.floor(room*want[k]/sum))));
-      const used=span.reduce((a,b)=>a+b,0), gap=n>1?Math.floor((12-used)/(n-1)):0;
-      let at=n===1?(list.length===1?1:Math.floor((12-used)/2)+1):1;
-      html+='<div class="row">'+set.map((w,k)=>{
-        const m=w.images[0], start=(k===n-1&&n>1)?13-span[k]:at; at+=span[k]+gap;
-        const small=n>1&&lead[k]<1?' small'+(k===n-1?' right':''):'';
-        return `<a class="piece f${start} s${span[k]}${small}${sm[k]?' tiny':''}" href="${workUrl(w)}"><img src="/${m.src}" alt="" width="${m.w}" height="${m.h}" loading="lazy"><i></i><div class="cap"><h2>${esc(of(w,'title'))}</h2><span>${esc(of(w,'materials'))}${t('，',', ')}${esc(w.year)}</span></div></a>`;
-      }).join('')+'</div>';
-      i+=n; r++;
+  // Rows of photos. Every photo in a row has the same height and the row runs from the left edge to the
+  // right edge, so nothing floats: a photo's share of the width is its own proportion (class rNNN).
+  // "fill" is how much proportion a row should hold: 3 = two wide photos, 4.4 = three.
+  const tiny=w=>PAGES.artworks.has(w), ratio=m=>Math.round(m.w/m.h*100)/100;
+  function rows(list,of,fill){
+    const n=list.length, best=[...Array(n+1)].map(()=>({c:Infinity})); best[0]={c:0};
+    for(let i=0;i<n;i++)for(let k=1;k<=3&&i+k<=n;k++){
+      const f=fill(i), sum=list.slice(i,i+k).reduce((a,x)=>a+of(x),0), c=best[i].c+Math.log(sum/f)**2;
+      if(c<best[i+k].c)best[i+k]={c,from:i};
     }
-    return html+'</div>';
+    const out=[]; for(let j=n;j>0;j=best[j].from)out.unshift(list.slice(best[j].from,j)); return out;
+  }
+  // A row that is too short to fill the width keeps its height and leaves the rest empty on the right.
+  const row=(set,of,draw,least=2.2)=>{const sum=set.reduce((a,x)=>a+of(x),0), rest=Math.round((least-sum)*10);
+    return '<div class="row">'+set.map(draw).join('')+(rest>0?`<b class="x${rest}"></b>`:'')+'</div>';};
+  // The selected pieces on the home page: furniture in large pairs, small carvings together in one smaller row.
+  const SELECTED=[['lion-rock-bench','begonia-walnut-cabinet'],['owls-on-the-moon','miss-mushroom','waiting'],['hill-chair-and-cat','walnut-cabinet'],['hill-chair-mixed-woods','iced-lemon-tea'],['maple-bench-and-stool','skateboard-stool']];
+  function photos(list,selected=false){
+    const lead=w=>ratio(w.images[0]), big=selected||list.length<4;
+    const chosen=selected?SELECTED.map(r=>r.map(s=>list.find(w=>w.slug===s)).filter(Boolean)).filter(r=>r.length):[];
+    const left=list.filter(w=>!chosen.flat().includes(w));
+    const sets=[...chosen,...rows(left,lead,i=>big||(i<2&&!selected&&list.length<30)?3:4.4)], last=list[list.length-1];
+    return `<div class="grid${big?' big':''}">`+sets.map(set=>row(set,lead,w=>{
+      const m=w.images[0];
+      return `<a class="piece r${Math.round(lead(w)*100)}${big&&tiny(w)&&set.length===3?' tiny':''}${!big&&w===last&&list.length%2?' odd':''}" href="${workUrl(w)}"><img src="/${m.src}" alt="" width="${m.w}" height="${m.h}" loading="lazy"><i></i><div class="cap"><h2>${esc(of(w,'title'))}</h2><span>${esc(of(w,'materials'))}${t('，',', ')}${esc(w.year)}</span></div></a>`;
+    })).join('')+'</div>';
   }
   const table=list=>'<ul class="list">'+list.map(w=>`<li><a href="${workUrl(w)}"><img src="/${w.images[0].src}" alt="" loading="lazy" width="84" height="63"><h2>${esc(of(w,'title'))}</h2><span class="m">${esc(of(w,'materials'))}</span><span class="y">${esc(w.year)}</span></a></li>`).join('')+'</ul>';
 
@@ -65,10 +67,10 @@ function site(WORKS,lang,view='photos',group='All'){
     const list=all.filter(w=>g0==='All'||w.category===g0);
     const feat=list.filter(w=>w.featured), split=!p&&view==='photos'&&feat.length>0;
     const btn=(k,v,label,on)=>`<button type="button" data-${k}="${esc(v)}" aria-pressed="${on}">${esc(label)}</button>`;
-    return `${split?`${photos(feat,FIRST,true)}<h2 class="sec more">${t('更多作品','More works')}</h2>`:''}${all.length>2?`<div class="tools">
+    return `${split?`${photos(feat,true)}<h2 class="sec more">${t('更多作品','More works')}</h2>`:''}${all.length>2?`<div class="tools">
       ${groups.length>1?`<div role="group" aria-label="${t('分類','Filter')}">${groups.map(g=>btn('group',g,t(GROUPS[g],g),g===g0)).join('')}</div>`:'<div></div>'}
       <div role="group" aria-label="${t('顯示方式','View')}">${btn('view','photos',t('圖片','Photos'),view==='photos')+btn('view','list',t('列表','List'),view==='list')}</div></div>`:''}
-      ${view==='list'&&all.length>2?table(list):photos(split?list.filter(w=>!w.featured):list,LEADS,split)}`;
+      ${view==='list'&&all.length>2?table(list):photos(split?list.filter(w=>!w.featured):list)}`;
   };
   const page=key=>{
     const p=PAGES[key];
@@ -79,8 +81,9 @@ function site(WORKS,lang,view='photos',group='All'){
   const work=slug=>{
     const i=WORKS.findIndex(w=>w.slug===slug);
     const n=WORKS.length,w=WORKS[i],prev=WORKS[(i-1+n)%n],next=WORKS[(i+1)%n];
-    // a wide first photo leads at full width; upright and square ones go side by side
-    const wide=!w.pair&&(w.images[0].w/w.images[0].h>1.1||w.images.length===1), odd=(w.images.length-(wide?1:0))%2===1;
+    // a wide first photo leads at full width; the others follow in filled rows
+    const im=w.images, wide=!w.pair&&(im[0].w/im[0].h>1.1||im.length===1), sets=[...(wide?[[im[0]]]:[]),...rows(im.slice(wide?1:0),ratio,()=>2.8)];
+    const shot=m=>{const k=im.indexOf(m);return `<figure class="r${Math.round(ratio(m)*100)}"><img src="/${m.src}" alt="${esc(of(w,'title')+t('，',', ')+of(w,'kind')+t('，',', ')+of(w,'materials'))}${t('，圖片 ',', image ')}${k+1}" width="${m.w}" height="${m.h}" ${k?'loading="lazy"':''}>${m.cap?`<figcaption>${esc(pick(m.cap))}</figcaption>`:''}</figure>`;};
     return `<article class="work">
       <div class="text"><h1>${esc(of(w,'title'))}</h1><div>
         <p class="lead">${esc(of(w,'title')+of(w,'headline'))}</p>
@@ -88,7 +91,7 @@ function site(WORKS,lang,view='photos',group='All'){
         ${w.notes.map(n=>`<p>${esc(t(n.zh||n.text,n.text))}</p><p class="src">${when(n.date)}${t('，節錄自 ',', translated from ')}<a href="${IG}p/${n.shortcode}/" target="_blank" rel="noopener">${t('Instagram 帖子','the Instagram post')}</a></p>`).join('')}
         ${PAGES.shop.has(w)?`<a class="ask" href="${IG}studio_homotomo/" target="_blank" rel="noopener">${t('在 Instagram 查詢這件作品','Ask about this piece on Instagram')}</a>`:''}
       </div></div>
-      <div class="shots">${w.images.map((m,k)=>`<figure class="${(wide&&k===0)||(odd&&k===w.images.length-1&&m.w/m.h>1.1)?'full':''}"><img src="/${m.src}" alt="${esc(of(w,'title')+t('，',', ')+of(w,'kind')+t('，',', ')+of(w,'materials'))}${t('，圖片 ',', image ')}${k+1}" width="${m.w}" height="${m.h}" ${k?'loading="lazy"':''}>${m.cap?`<figcaption>${esc(pick(m.cap))}</figcaption>`:''}</figure>`).join('')}</div>
+      <div class="shots">${sets.map(set=>row(set,ratio,shot,set.length===1&&ratio(set[0])>1.1?0:1.5)).join('')}</div>
     </article>
     <nav class="pn" aria-label="${t('上一件和下一件作品','Previous and next work')}"><a href="${workUrl(prev)}"><small>${t('上一件','Previous')}</small><span>${esc(of(prev,'title'))}</span></a><a href="${workUrl(next)}"><small>${t('下一件','Next')}</small><span>${esc(of(next,'title'))}</span></a></nav>`;
   }
