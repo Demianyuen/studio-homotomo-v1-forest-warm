@@ -56,6 +56,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "studio-homotomo-v1-forest-warm.vercel.app"
+        }
+      ],
+      "destination": "https://homotomo.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
