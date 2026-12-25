@@ -9,15 +9,15 @@ function site(WORKS,lang,view='photos',group='All'){
     shop:{title:['家具','Furniture'],text:['椅子、櫃子和桌子，每一件都在香港手造。想查詢某件作品，可以在 Instagram 找我喔。','Chairs, cabinets and tables, each made by hand in Hong Kong. Write to me on Instagram to ask about a piece.'],
       has:w=>FURNITURE.includes(w.category)||['baby-cot','cat-tub'].includes(w.slug)},
     artworks:{title:['作品','Works'],text:['小木雕與花器，可以觀看，也可以握在手裡。','Small carvings and vessels, made for looking at and for holding.'],
-      has:w=>['Small Carvings','Sculpture','Digital Art'].includes(w.category)||['hill-vases','waiting'].includes(w.slug)},
+      has:w=>['Small Carvings','Sculpture','Digital Art'].includes(w.category)||['hill-vases','demi-contemporary-vase','waiting'].includes(w.slug)},
     exhibitions:{title:['展覽','Exhibitions'],shows:[
         [['2023年','2023'],['同舟共濟','In the Same Boat'],['於金鐘統一中心展出','Shown at United Centre, Admiralty']],
         [['2021年12月','December 2021'],['在廢墟尋找重生','Searching for Rebirth in the Ruins'],['喃 × 好木多磨微展覽，12月18日至26日','Micro-exhibition, Nam Nam × Studio Homotomo, 18 to 26 December']],
         [['2021年','2021'],['「Made in Hong Kong」香港製工藝展','“Made in Hong Kong” Arts & Crafts Exhibition'],['聯展','Co-exhibition']],
         [['2019年2月','February 2019'],['人類紀的序曲','Prelude to the Anthropocene'],['與 Wewah 合作的彩繪鋼琴，於添馬公園展出','Painted piano with Wewah, shown at Tamar Park']]],
       has:w=>['boy-on-mushroom-cloud','in-the-same-boat','anthropocene-prelude'].includes(w.slug)},
-    collaborations:{title:['合作','Collaborations'],text:['與書店、朋友，或把作品帶回家的人一起完成的作品。','Work shaped together with a bookshop, a friend, or the person who took the piece home.'],
-      has:w=>['boy-on-mushroom-cloud','hill-vases','anthropocene-prelude','free-pricing','elephants-on-cloud'].includes(w.slug)},
+    collaborations:{title:['合作','Collaborations'],text:['與書店、品牌、朋友，或把作品帶回家的人一起完成的作品。','Work shaped together with a bookshop, a brand, a friend, or the person who took the piece home.'],
+      has:w=>['boy-on-mushroom-cloud','hill-vases','anthropocene-prelude','free-pricing','elephants-on-cloud'].includes(w.slug)||!!w.partner},
   };
   const GROUPS={'All':'全部','Chairs':'椅子','Cabinets & Shelves':'櫃與架','Tables':'桌几'};
   const IG='https://www.instagram.com/';
@@ -85,10 +85,11 @@ function site(WORKS,lang,view='photos',group='All'){
     const im=w.images, wide=!w.pair&&(im[0].w/im[0].h>1.1||im.length===1), sets=[...(wide?[[im[0]]]:[]),...rows(im.slice(wide?1:0),ratio,()=>2.8)];
     const shot=m=>{const k=im.indexOf(m);return `<figure class="r${Math.round(ratio(m)*100)}"><img src="/${m.src}" alt="${esc(of(w,'title')+t('，',', ')+of(w,'kind')+t('，',', ')+of(w,'materials'))}${t('，圖片 ',', image ')}${k+1}" width="${m.w}" height="${m.h}" ${k?'loading="lazy"':''}>${m.cap?`<figcaption>${esc(pick(m.cap))}</figcaption>`:''}</figure>`;};
     return `<article class="work">
-      <div class="text"><h1>${esc(of(w,'title'))}</h1><div>
+      <div class="text"><h1${/[A-Za-z]{2}/.test(w.zh.title)?' class="mix"':''}>${esc(of(w,'title'))}</h1><div>
         <p class="lead">${esc(of(w,'title')+of(w,'headline'))}</p>
         <dl><div><dt>${t('材料','Material')}</dt><dd>${esc(of(w,'materials'))}</dd></div><div><dt>${t('年份','Year')}</dt><dd>${esc(w.year)}</dd></div><div><dt>${t('類別','Type')}</dt><dd>${esc(of(w,'kind'))}</dd></div></dl>
         ${w.notes.map(n=>`<p>${esc(t(n.zh||n.text,n.text))}</p><p class="src">${when(n.date)}${t('，節錄自 ',', translated from ')}<a href="${IG}p/${n.shortcode}/" target="_blank" rel="noopener">${t('Instagram 帖子','the Instagram post')}</a></p>`).join('')}
+        ${w.partner==='mokuomo'?`<p class="src">${t('與香港品牌 <a href="https://www.mokuomo.com/zh/blogs/designers/demian" target="_blank" rel="noopener">Mokuomo 目木生活</a>合作。相片由 Demian Yuen 與 Mokuomo 共同拍攝。','Made in collaboration with the Hong Kong brand <a href="https://www.mokuomo.com/blogs/designers/demian" target="_blank" rel="noopener">Mokuomo</a>. Photographs by Demian Yuen and Mokuomo together.')}</p>`:''}
         ${PAGES.shop.has(w)?`<a class="ask" href="${IG}studio_homotomo/" target="_blank" rel="noopener">${t('在 Instagram 查詢這件作品','Ask about this piece on Instagram')}</a>`:''}
       </div></div>
       <div class="shots">${sets.map(set=>row(set,ratio,shot,set.length===1&&ratio(set[0])>1.1?0:1.5)).join('')}</div>
