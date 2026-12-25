@@ -47,11 +47,11 @@ function site(WORKS,lang,view='photos',group='All'){
     return '<div class="row">'+set.map(draw).join('')+(rest>0?`<b class="x${rest}"></b>`:'')+'</div>';};
   // The selected pieces on the home page: furniture in large pairs, small carvings together in one smaller row.
   const SELECTED=[['lion-rock-bench','begonia-walnut-cabinet'],['owls-on-the-moon','miss-mushroom','waiting'],['hill-chair-and-cat','walnut-cabinet'],['hill-chair-mixed-woods','iced-lemon-tea'],['maple-bench-and-stool','skateboard-stool']];
-  function photos(list,selected=false){
+  function photos(list,selected=false,one=false){
     const lead=w=>ratio(w.images[0]), big=selected||list.length<4;
     const chosen=selected?SELECTED.map(r=>r.map(s=>list.find(w=>w.slug===s)).filter(Boolean)).filter(r=>r.length):[];
     const left=list.filter(w=>!chosen.flat().includes(w));
-    const sets=[...chosen,...rows(left,lead,i=>big||(i<2&&!selected&&list.length<30)?3:4.4)], last=list[list.length-1];
+    const sets=one?[list]:[...chosen,...rows(left,lead,i=>big||(i<2&&!selected&&list.length<30)?3:4.4)], last=list[list.length-1];
     return `<div class="grid${big?' big':''}">`+sets.map(set=>row(set,lead,w=>{
       const m=w.images[0];
       return `<a class="piece r${Math.round(lead(w)*100)}${big&&tiny(w)&&set.length===3?' tiny':''}${!big&&w===last&&list.length%2?' odd':''}" href="${workUrl(w)}"><img src="/${m.src}" alt="" width="${m.w}" height="${m.h}" loading="lazy"><i></i><div class="cap"><h2>${esc(of(w,'title'))}</h2><span>${esc(of(w,'materials'))}${t('，',', ')}${esc(w.year)}</span></div></a>`;
@@ -129,18 +129,25 @@ function site(WORKS,lang,view='photos',group='All'){
   // posts or from the works on this site; prices, lead times and stock are left out on purpose.
   const ask=(zh,en)=>`<a href="${IG}studio_homotomo/" target="_blank" rel="noopener">${t(zh,en)}</a>`;
   const shelf=(slugs,label)=>`<section aria-label="${label}">${photos(slugs.map(get))}</section>`;
-  const gifts=()=>`<div class="page"><h1>${t('木製禮物','Wooden Gifts')}</h1><p>${t('在香港手造的木雕和木器，有些刻上名字，有些為一個家、一隻貓貓而造。','Wood craft gifts, carvings and small wooden sculpture made by hand in Hong Kong. Some carry a name; some were made for one home, or for one cat.')}</p></div>
-    ${shelf(['love-marks','owls-on-the-moon','moon-rabbits','godzilla','little-elephant','miss-mushroom','whale-ferry'],t('木製禮物作品','Pieces made as gifts'))}
-    <div class="guide">
-      <h2>${t('刻上名字的木雕','Carvings with a name')}</h2>
-      <p>${t(`${link('love-marks')}是一對刻了字的楓木兔子，${link('owls-on-the-moon')}是一家三口的貓頭鷹，拼合起來才成為一體。`,`${link('love-marks')} is a pair of maple rabbits with engraved names. ${link('owls-on-the-moon')} is a family of three owls that fit together into one.`)}</p>
-      <h2>${t('送給伴侶和家人','For a partner or a family')}</h2>
-      <p>${t(`${link('godzilla')}是一位朋友送給伴侶的禮物。${link('baby-cot')}由一位媽媽為寶寶訂造，${link('maple-bench-and-stool')}則為一家三口而造。`,`${link('godzilla')} was a gift from a friend to their partner. ${link('baby-cot')} was ordered by a mother for her baby, and ${link('maple-bench-and-stool')} was made for a family of three.`)}</p>
-      <h2>${t('送給貓貓','For a cat')}</h2>
-      <p>${t(`${link('hill-chair-and-cat')}給同住的貓貓留了一個皮革座位，${link('cat-tub')}是第一件為貓貓造的木器。`,`${link('hill-chair-and-cat')} keeps a leather seat for the cat of the house. ${link('cat-tub')} was the first piece made for a cat.`)}</p>
-      <h2>${t('聯絡','Get in touch')}</h2>
-      <p>${t(`歡迎${ask('在 Instagram 聯絡我','')}。`,`You are welcome to ${ask('','contact me on Instagram')}.`)}</p>
-    </div>`;
+  // The gift page is arranged by who the piece was for. Only pieces already made; it does not offer to take orders.
+  const OCCASIONS=[
+    ['names',['刻上名字或一句話','Engraved with a name or a line'],['owls-on-the-moon','moon-rabbits'],()=>t(`${link('owls-on-the-moon')}是一家三口的貓頭鷹，各自刻上名字，拼合起來才成為一體。${link('moon-rabbits')}以日文刻上「來世也會再愛你」的意思。`,`${link('owls-on-the-moon')} is a family of three owls, each with a name, that fit together into one. ${link('moon-rabbits')} is engraved in Japanese with “I will love you again in the next life.”`)],
+    ['couples',['送給情侶和伴侶','For a partner'],['love-marks','godzilla'],()=>t(`${link('love-marks')}是一對刻了字的楓木兔子，給相信愛能跨越時間的人。${link('godzilla')}是一位朋友送給伴侶的禮物。`,`${link('love-marks')} is a pair of engraved maple rabbits, for people who believe love outlasts time. ${link('godzilla')} was a gift from a friend to their partner.`)],
+    ['children',['送給寶寶和小朋友','For a baby or a child'],['baby-cot','maple-bench-and-stool'],()=>t(`${link('baby-cot')}由一位媽媽為寶寶訂造。${link('maple-bench-and-stool')}為一家三口而造，小椅子造得圓圓的，給寶寶坐。`,`${link('baby-cot')} was ordered by a mother for her baby. ${link('maple-bench-and-stool')} was made for a family of three, with a rounded little stool for the baby.`)],
+    ['cats',['送給貓貓和養貓的人','For a cat, and the people who live with one'],['hill-chair-and-cat','cat-tub'],()=>t(`${link('hill-chair-and-cat')}給同住的貓貓留了一個皮革座位，${link('cat-tub')}是第一件為貓貓造的木器。`,`${link('hill-chair-and-cat')} keeps a leather seat for the cat of the house. ${link('cat-tub')} was the first piece made for a cat.`)],
+    ['friends',['送給朋友','For a friend'],['elephants-on-cloud','whale-ferry','hill-vases'],()=>t(`${link('elephants-on-cloud')}按一位朋友仔的想法而造，小象可以騎在大象身上。${link('whale-ferry')}為一位科學家而作。${link('hill-vases')}最初是答謝朋友的手信。`,`${link('elephants-on-cloud')} followed a friend’s idea, a little elephant that can ride on the big one. ${link('whale-ferry')} was made for a scientist. ${link('hill-vases')} began as thank-you gifts for friends.`)],
+  ];
+  const giftFaq=()=>[
+    [t('好木多磨做過哪些訂製禮物？','What custom gifts has Studio Homotomo made?'),t(`例如朋友送給伴侶的${link('godzilla')}、媽媽為寶寶訂造的${link('baby-cot')}，以及按朋友仔的想法而造的${link('elephants-on-cloud')}。每件都在香港手造。`,`Among others, ${link('godzilla')} for a partner, ${link('baby-cot')}, ordered by a mother, and ${link('elephants-on-cloud')}, made from a friend’s idea. Each was made by hand in Hong Kong.`)],
+    [t('木製禮物可以刻上什麼？','What can be engraved on a wooden gift?'),t(`做過的有名字，也有一句話。${link('love-marks')}和${link('owls-on-the-moon')}刻上名字，${link('moon-rabbits')}刻上一句日文。`,`Past pieces carry names or a short line. ${link('love-marks')} and ${link('owls-on-the-moon')} have names; ${link('moon-rabbits')} has a line in Japanese.`)],
+    [t('這些禮物用什麼木材？','Which woods were used for these gifts?'),t('刻字的兔子和貓頭鷹用楓木，顏色淺，字看得清楚。雲上的大象用胡桃木，顏色較深。','The engraved rabbits and owls are maple, a pale wood that shows the lettering clearly. The elephants on the cloud are walnut, which is darker.')],
+    [t('怎樣查詢這些作品？','How do I ask about a piece?'),t(`歡迎${ask('在 Instagram 聯絡我','')}。`,`You are welcome to ${ask('','contact me on Instagram')}.`)],
+  ];
+  const giftList=()=>OCCASIONS.flatMap(o=>o[2]).map(get);
+  const gifts=()=>`<div class="page"><h1>${t('木製禮物','Wooden Gifts')}</h1><p>${t('在香港手造的木製禮物和訂製禮物，這裡是做過的作品和它們的故事。','Custom and personalised wooden gifts, made by hand in Hong Kong. These are pieces already made, and the stories behind them.')}</p>
+      <nav class="jump" aria-label="${t('禮物分類','Kinds of gift')}">${OCCASIONS.map(o=>`<a href="#${o[0]}">${pick(o[1])}</a>`).join('')}</nav></div>
+    ${OCCASIONS.map(o=>`<section class="occ" id="${o[0]}"><div><h2>${pick(o[1])}</h2><p>${o[3]()}</p></div>${photos(o[2].map(get),false,true)}</section>`).join('')}
+    <section class="guide ask-gift" aria-label="${t('常見問題','Questions')}">${giftFaq().map(([q,a])=>`<div><h2>${q}</h2><p>${a}</p></div>`).join('')}</section>`;
   // [question, answer] in the current language; the answers may hold links
   const faq=()=>{
     const n=k=>WORKS.filter(PAGES[k].has).length;
@@ -158,7 +165,7 @@ function site(WORKS,lang,view='photos',group='All'){
   const studio=()=>`<div class="page"><h1>${t('香港木雕工作室','A Wood Carving Studio in Hong Kong')}</h1><p>${t('關於好木多磨的幾個問題。','A few questions about Studio Homotomo.')}</p></div>
     <div class="guide">${faq().map(([q,a])=>`<h2>${q}</h2><p>${a}</p>`).join('')}</div>
     ${shelf(['whale-on-cloud','hill-chair','sky-castle-guardian'],t('工作室作品','Work from the studio'))}`;
-  return {PAGES,PATH,t,pick,to,of,esc,page,section,work,about,gifts,studio,faq,menuOf,workUrl};
+  return {PAGES,PATH,t,pick,to,of,esc,page,section,work,about,gifts,giftFaq,giftList,studio,faq,menuOf,workUrl};
 }
 if(typeof document==='undefined')module.exports=site;
 else{

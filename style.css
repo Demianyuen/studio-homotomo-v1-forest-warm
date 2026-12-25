@@ -188,4 +188,23 @@ dt{color:var(--soft)}dd{margin:0}
 /* a whole Latin word in a vertical Chinese title lies on its side instead of stacking letter by letter */
 :lang(zh) .text h1.mix{text-orientation:mixed}
 
+/* gifts, arranged by who the piece was for */
+.jump{display:flex;flex-wrap:wrap;gap:0 1.6rem;margin-top:1rem;font-size:.92rem}
+.jump a{padding:.7rem 0;color:var(--soft)}.jump a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:.4em}
+.occ{margin-top:clamp(56px,6.5vw,100px);scroll-margin-top:1rem}.jump+.occ,.page+.occ{margin-top:clamp(36px,4vw,60px)}
+.occ>div:first-child{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:.4rem clamp(28px,5vw,88px);align-items:baseline;border-top:1px solid var(--floor);padding-top:1.1rem}
+.occ>div>h2{margin:0;font:500 clamp(1.3rem,1.1rem + .6vw,1.7rem)/1.35 var(--serif);text-wrap:balance}
+.occ>div>p{margin:0;max-width:44rem}.occ>div>p a{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:.35em}
+:lang(zh) .occ>div>h2{font-weight:400;letter-spacing:.14em;line-height:1.7}
+.occ .row{margin-top:clamp(18px,2.2vw,32px)}
+.guide.ask-gift{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.6vw,40px) clamp(28px,5vw,88px);max-width:none;margin-top:clamp(64px,8vw,120px);padding-top:1.1rem;border-top:1px solid var(--floor)}
+.ask-gift h2{margin-top:0}
+@media(max-width:760px){
+  .occ>div:first-child,.guide.ask-gift{grid-template-columns:minmax(0,1fr)}
+  .occ .grid.big .piece,.occ .grid.big .tiny{grid-column:auto}.occ .grid.big .piece img{aspect-ratio:1}
+  .occ .grid.big .piece:first-child:nth-last-child(3){grid-column:1/-1}.occ .grid.big .piece:first-child:nth-last-child(3) img{aspect-ratio:var(--r)}
+  .occ .cap h2{font-size:1rem}
+}
+@media(max-width:480px){:lang(zh) .bar nav{gap:0 .8rem}:lang(zh) .bar nav a{letter-spacing:.04em}.jump{gap:0 1.2rem}.jump a{padding:.4rem 0}}
+
 .r75{--r:0.75}.r80{--r:0.8}.r100{--r:1}.r113{--r:1.13}.r116{--r:1.16}.r123{--r:1.23}.r131{--r:1.31}.r133{--r:1.33}.r135{--r:1.35}.r137{--r:1.37}.r144{--r:1.44}.r150{--r:1.5}.r151{--r:1.51}.r152{--r:1.52}.r157{--r:1.57}.r165{--r:1.65}.r167{--r:1.67}.r168{--r:1.68}.r169{--r:1.69}.r177{--r:1.77}.r178{--r:1.78}.x1{--r:0.1}.x2{--r:0.2}.x3{--r:0.3}.x4{--r:0.4}.x5{--r:0.5}.x6{--r:0.6}.x7{--r:0.7}.x8{--r:0.8}.x9{--r:0.9}.x10{--r:1}.x11{--r:1.1}.x12{--r:1.2}.x13{--r:1.3}.x14{--r:1.4}.x15{--r:1.5}.x16{--r:1.6}.x17{--r:1.7}.x18{--r:1.8}.x19{--r:1.9}.x20{--r:2}.x21{--r:2.1}.x22{--r:2.2}
