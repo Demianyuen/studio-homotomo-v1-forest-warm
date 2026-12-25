@@ -990,8 +990,8 @@
   "materials": "Walnut",
   "year": "2023",
   "category": "Small Carvings",
-  "headline": " is a family of three walnut elephants, carved by hand from a few simple, rounded lines.",
-  "kind": "Carving Set",
+  "headline": " is a family of three walnut elephants, drawn with a few simple, rounded lines.",
+  "kind": "Set of Wooden Figures",
   "notes": [],
   "date": "2023-04-20",
   "tile": "img/wanu-elephant-family-01.jpg",
@@ -1031,8 +1031,8 @@
   "partner": "mokuomo",
   "zh": {
    "title": "Wanu 大象一家",
-   "kind": "木雕一組",
-   "headline": "是一家三口的胡桃木大象，以簡單圓潤的線條手工雕成。",
+   "kind": "木擺設一組",
+   "headline": "是一家三口的胡桃木大象，線條簡單圓潤。",
    "materials": "胡桃木"
   }
  },
@@ -1043,7 +1043,7 @@
   "year": "2023",
   "category": "Small Carvings",
   "headline": " is a family of three beech rabbits, one standing and two at rest, small enough to hold in the hand.",
-  "kind": "Carving Set",
+  "kind": "Set of Wooden Figures",
   "notes": [],
   "date": "2023-04-20",
   "tile": "img/bawu-rabbit-family-01.jpg",
@@ -1083,7 +1083,7 @@
   "partner": "mokuomo",
   "zh": {
    "title": "Bawu 小兔家族",
-   "kind": "木雕一組",
+   "kind": "木擺設一組",
    "headline": "是一家三口的櫸木兔子，一隻站著，兩隻歇著，小得可以握在手裡。",
    "materials": "櫸木"
   }
