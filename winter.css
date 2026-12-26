@@ -1,16 +1,16 @@
 /* Winter decoration, see winter.js */
 .hang{flex:1 1 0;align-self:flex-start;position:relative;height:0;margin-right:-2rem;margin-top:calc(-1*clamp(18px,2.4vw,34px));container-type:inline-size;pointer-events:none}
 .orn{position:absolute;top:0;left:var(--x);margin-left:calc(var(--s)/-2);width:var(--s);transform-origin:50% 0;animation:sway var(--t,6s) ease-in-out infinite alternate}
-.orn b{display:block;width:1px;height:var(--l);margin:0 auto calc(-1*var(--g,2px));background:#8b7a66}
+.orn b{display:block;width:1px;height:var(--l);margin:0 auto calc(-1*var(--g,2px));background:#9a4a3e}
 .orn svg{display:block;position:relative;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 3px 3px rgba(60,40,20,.2))}
 .sn{fill:#fff;stroke:#cfdde6;stroke-width:.6}
-.moon{--x:12%;--s:42px;--l:44px;--t:6.4s}.elephant{--x:31%;--s:44px;--l:22px;--t:5.2s}.tree{--x:50%;--s:46px;--l:54px;--t:7s}.rabbit{--x:69%;--s:38px;--l:28px;--t:5.8s}.ball{--x:87%;--s:32px;--l:58px;--t:6.8s}
-.elephant{--g:9px}.rabbit{--g:10px}
-.two .hang{margin-right:0}.two .orn{--s:32px;--l:8px}.two .elephant{--l:14px}.two .tree{--l:12px}.two .rabbit{--s:29px}.two .ball{--s:24px;--l:20px}
-@container (max-width:330px){.rabbit,.moon{display:none}.elephant{--x:20%}.tree{--x:52%}.ball{--x:82%}}
-@container (max-width:210px){.elephant{display:none}.tree{--x:46%}.ball{--x:80%}}
-@container (max-width:125px){.ball{display:none}.tree{--x:50%}}
-@container (max-width:90px){.orn{display:none}}
+.moon{--x:7%;--s:38px;--l:34px;--t:6.4s}.elephant{--x:21%;--s:41px;--l:14px;--t:5.2s;--g:9px}.red{--x:35%;--s:29px;--l:44px;--t:6.8s}.wreath{--x:50%;--s:66px;--l:22px;--t:7.4s;--g:9px}.green{--x:65%;--s:25px;--l:30px;--t:6s}.tree{--x:79%;--s:42px;--l:38px;--t:7s}.rabbit{--x:93%;--s:36px;--l:16px;--t:5.800s;--g:10px}
+.two .hang{margin-right:0}.two .orn{--s:32px;--l:8px}.two .wreath{--s:42px;--l:5px}.two .red{--s:22px;--l:16px}.two .green{--s:20px;--l:10px}.two .rabbit{--s:29px}
+@container (max-width:370px){.moon,.green{display:none}.elephant{--x:9%}.red{--x:29%}.wreath{--x:51%}.tree{--x:74%}.rabbit{--x:92%}}
+@container (max-width:270px){.elephant,.rabbit{display:none}.red{--x:17%}.wreath{--x:50%}.tree{--x:83%}}
+@container (max-width:165px){.tree{display:none}.red{--x:24%}.wreath{--x:68%}}
+@container (max-width:104px){.red{display:none}.wreath{--x:60%}}
+@container (max-width:52px){.orn{display:none}}
 @keyframes sway{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
 .snow{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .snow-in{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
