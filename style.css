@@ -1,6 +1,6 @@
 /* Every piece stands on a floor line. Photos in a row share one floor; captions sit under it.
    White on purpose in both light and dark viewers, so the wood is the only warm colour. */
-:root{color-scheme:light;--ink:#1c1916;--soft:#6b655e;--floor:#c9c4bd;--red:#a3342b;
+:root{color-scheme:only light;--ink:#1c1916;--soft:#6b655e;--floor:#c9c4bd;--red:#a3342b;
   --serif:"EB Garamond","Noto Serif TC",Georgia,serif;--sans:"Inter","Noto Sans TC",system-ui,sans-serif;
   --gut:max(clamp(18px,4vw,64px),env(safe-area-inset-left,0px))}
 *{box-sizing:border-box;min-width:0}
