@@ -6,7 +6,7 @@ function site(WORKS,lang,view='photos',group='All'){
   // The menu. A work can stand on more than one page; edit the lists to move it.
   // Text pairs are [繁體中文, English].
   const PAGES={
-    shop:{title:['家具','Furniture'],text:['椅子、櫃子和桌子，每一件都在香港手造。想查詢某件作品，可以在 Instagram 找我喔。','Chairs, cabinets and tables, each made by hand in Hong Kong. Write to me on Instagram to ask about a piece.'],
+    shop:{title:['家具','Furniture'],text:['這裡的椅子、櫃子和桌子，每一件都在香港人手製作，有成功過的，也有失敗過的。我希望它們不只屬於某一個人，屬於同在香港的大家。願它們能夠以自身的形態，訴說這座城市的精神，就像一杯凍檸茶，一喝便知道是香港。','The chairs, cabinets and tables here are all made by hand in Hong Kong. Some succeeded, and some failed. I hope they belong not only to one person, but to all of us who share Hong Kong. May each, in its own form, speak of the spirit of this city, like a glass of iced lemon tea: one sip, and you know it is Hong Kong.'],
       has:w=>FURNITURE.includes(w.category)||['baby-cot','cat-tub'].includes(w.slug)},
     artworks:{title:['作品','Works'],text:['小木雕與花器，可以觀看，也可以握在手裡。','Small carvings and vessels, made for looking at and for holding.'],
       has:w=>['Small Carvings','Sculpture','Digital Art'].includes(w.category)||['hill-vases','demi-contemporary-vase','waiting'].includes(w.slug)},
